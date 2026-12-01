@@ -536,6 +536,8 @@ body.hastray{padding-bottom:90px}
 .lcard .lty{font:800 10.5px/1 var(--ui);letter-spacing:.05em;text-transform:uppercase;align-self:flex-start;border-radius:999px;padding:4px 8px}.lcard .lty.bin{background:#1b8a4a;color:#fff}.lcard .lty.deal{background:var(--gold);color:#17120a}.lcard .lty.auc{background:#d9731f;color:#fff}.lcard .lend{font-size:12px;font-weight:700;color:#ff9f6b}
 .lgrid:is([data-n="3"],[data-n="4"]) .lcard .lty{font-size:9px;padding:3px 5px}.lgrid:is([data-n="3"],[data-n="4"]) .lcard .lend{font-size:10px}
 .saleb.auc{background:#d9731f}.lcard .lty.lot{background:#d9ad5b;color:#0b1b33}
+.lcard{container-type:inline-size}
+@container (min-width:380px){.lgrid:is([data-n="3"],[data-n="4"]) .lcard .lbtns{flex-direction:row;flex-wrap:wrap;gap:6px}.lgrid:is([data-n="3"],[data-n="4"]) .lcard :is(.lgo,.lgal){flex:1 1 auto;font-size:12px;padding:6px 8px}}
 .lcard.cr{border:2px solid var(--gold);box-shadow:0 0 0 1px var(--gold),0 6px 22px rgba(214,171,91,.35);background:linear-gradient(180deg,color-mix(in srgb,var(--gold) 14%,var(--raise)),var(--raise))}.lcard .lty.cr{background:var(--gold);color:var(--ongold);font-size:11px;padding:5px 9px}.lcard .lcr{font-size:12px;line-height:1.3;color:var(--gold);font-weight:700}
 .lcard .lg{font:800 12px/1 var(--display);letter-spacing:.04em;border:1px solid var(--line);border-radius:6px;padding:3px 6px;align-self:flex-start;color:var(--foil)}
 .gw{margin-top:12px}.gw h4{margin:0 0 6px}.psb{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--gold-dim);border-radius:999px;font-size:11px;font-weight:600;color:var(--gold);vertical-align:middle}
@@ -833,6 +835,7 @@ html.restoring{background:#06172c}
   .layout{padding-top:16px}
 }
 @media (min-width:861px) and (max-width:1599px){header.top #igbtn .lbl,header.top #coffee .lbl{display:none}}
+@media (min-width:861px) and (max-width:1699px){header.top .brand h1{font-size:22px!important}.brand{margin-right:8px}header.top .coffee,header.top .mtile,header.top .hlinks.hmain .mtile{padding:8px 6px;gap:4px;font-size:13px}header.top .mtile .mt{font-size:13px}header.top .mtile .mt i{margin-right:4px}header.top .wrap{padding-right:max(225px,calc(205px + env(safe-area-inset-right)))}}
 @media (min-width:861px) and (max-width:1399px){#igbtn,#coffee{display:none!important}}
 </style>
 <script>(function(){var h=document.querySelector("header.top");if(!h)return;var r=document.documentElement;function s(){if(matchMedia("(min-width:861px)").matches)r.style.setProperty("--navh",h.offsetHeight+"px");else r.style.removeProperty("--navh")}s();addEventListener("resize",s);addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(h)})();</script>
