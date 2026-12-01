@@ -981,7 +981,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="Send to ACE shortlist"></dialog>
 
-<script src="data.js?v=05ec3e35c9"></script>
+<script src="data.js?v=7f2944b0e9"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script>
@@ -1659,20 +1659,23 @@ $("#trayitems").addEventListener("click",e=>{const b=e.target.closest(".tt");if(
           :`<b>Re-check: ${w}%.</b> Asking ACE again about numbers that were empty when first read. Paused while the newest certs are read (${pct}% done), then it carries on by itself. ${ys(rc.y)} found so far.`}
       else if(rc.fin){w=100;lab="Re-check finished";const dl=Math.max(0,Math.ceil((rc.fin+7*86400-Date.now()/1000)/86400));
         lab="Watching for new slabs";const t=Date.now()/1000,n24=DATA.filter(x=>x.sd&&x.sd>t-86400).length;
-        msg=`<b>Scanning live.</b> The newest certs are checked again every few minutes${d.scan_ts?" (last check "+ago(d.scan_ts)+")":""}, read up to ${fmt(d.scan_cert)}. ${n24} new slab${n24===1?"":"s"} found in the last 24 hours. Old empty numbers were re-checked (${ys(rc.y)} found); next re-check ${dl?"in about "+dl+" day"+(dl===1?"":"s"):"starts soon"}.`}}
+        msg=`<b>Scanning live.</b> The newest certs are checked every few minutes. ${n24} new slab${n24===1?"":"s"} found in the last 24 hours.`}}
     if(d.p1_pct>=99.9&&pc>=99.9&&d.back_to)document.querySelectorAll(".wipnote").forEach(n=>{n.innerHTML="<b>Work in progress.</b> Every cert from "+fmt(d.back_to)+" up to the newest has now been read, and new ones are checked every few minutes. A few slabs may still be missing."});
     pb.innerHTML=(caps?end(a,"Phase 2 starts",0):"")+`<div class="pm"><div class="pt" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(w)}" aria-label="${lab}"><i style="width:${w}%"></i></div><p class="pl">${msg}</p></div>`+(caps?end(z,"Newest slab found",1):"");
     pb.hidden=false}
   const pbEl=$("#pbar");if(pbEl)pbEl.addEventListener("click",e=>{const b=e.target.closest(".pe");if(!b)return;const c=+b.dataset.c,k=view.findIndex(x=>x.c===c);openLB(k,k<0?BYC.get(c):undefined)});
   const ago=ts=>{const s=Math.max(0,Date.now()/1000-ts);if(s<90)return"just now";const m=Math.round(s/60);if(m<60)return m+" minute"+(m>1?"s":"")+" ago";
     const h=Math.round(s/3600);if(h<48)return h+" hour"+(h>1?"s":"")+" ago";const d=Math.round(s/86400);return d+" days ago"};
-  function show(d){last=d;const parts=[];
+  function show(d){last=d;const parts=[],now=Date.now()/1000;
+    const fresh=d.scan_ts&&now-d.scan_ts<2.5*3600;
+    if(d.scan_ts)parts.push(fresh?`<b>Scanner running.</b> Last check ${ago(d.scan_ts)}.`:`<b>Scanner not checking.</b> Last check was ${ago(d.scan_ts)} (the computer running it may be off or asleep).`);
     if(d.find_ts)parts.push(`Last Yu-Gi-Oh! slab found <b>${ago(d.find_ts)}</b>${d.find_name?" ("+esc(d.find_name)+")":""}.`);
-    if(d.scan_ts)parts.push(`Scanner checked in ${ago(d.scan_ts)}.`);
-    if(d.scan_ts&&d.scan_cert)parts.push(`Newest certs read up to <b>${fmt(d.scan_cert)}</b>.`);
-    if(d.scan_ts&&d.p2_pct!=null){}else if(d.scan_ts&&d.back_pct!=null)parts.push(d.back_pct>0?`Older certs: <b>${d.back_pct<1?"<1":Math.round(d.back_pct)}%</b> of the way back from ${fmt(d.back_from)} to ${fmt(d.back_to)}.`:`Older certs (back to ${fmt(d.back_to)}) come next.`);
+    if(d.scan_cert){const q=d.scan_cert_ts&&now-d.scan_cert_ts>86400;
+      parts.push(`Newest ACE cert read: <b>${fmt(d.scan_cert)}</b>${q?" (no new numbers since "+new Date(d.scan_cert_ts*1000).toLocaleDateString("en-GB",{day:"numeric",month:"short"})+")":""}.`);
+      if(q&&fresh)parts.push(`No newer cert numbers have appeared on ACE for ${Math.floor((now-d.scan_cert_ts)/86400)} days, so there may be nothing new to find yet. The scanner keeps checking.`)}
+    if(!(d.scan_ts&&d.p2_pct!=null)&&d.scan_ts&&d.back_pct!=null)parts.push(d.back_pct>0?`Older certs: <b>${d.back_pct<1?"<1":Math.round(d.back_pct)}%</b> of the way back from ${fmt(d.back_from)} to ${fmt(d.back_to)}.`:`Older certs (back to ${fmt(d.back_to)}) come next.`);
     pbar(d);
-    if(!parts.length)return;const fresh=d.scan_ts&&Date.now()/1000-d.scan_ts<2.5*3600;
+    if(!parts.length)return;
     el.innerHTML=`<span class="dot${fresh?"":" stale"}" aria-hidden="true"></span><span>${parts.join(" ")}</span>`;el.hidden=false}
   function load(){try{fetch("status.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(d)show(d)}).catch(()=>{})}catch(e){}}
   load();setInterval(load,300000);setInterval(()=>{if(last)show(last)},60000)})();
