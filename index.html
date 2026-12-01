@@ -978,7 +978,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="Send to ACE shortlist"></dialog>
 
-<script src="data.js?v=56b626cc74"></script>
+<script src="data.js?v=05ec3e35c9"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script>
@@ -2310,7 +2310,7 @@ paintFav();
     let g=G.get(x.c);if(!g){g={c:x.c,i:it.th||it.im,g:String(it.g||x.g||""),t:x.t,f:0,l:[]};G.set(x.c,g)}
     g.l.push(x);g.f=Math.max(g.f,x.f||0);if(!g.g&&x.g)g.g=x.g}
   const L=[...G.values()];for(const g of L){g.l.sort((a,b)=>a.p-b.p);g.p=g.l[0].p;g.t=g.l[0].t}
-  if(!btn||!ld||!L.length)return;btn.hidden=false;btn.insertAdjacentHTML('beforeend',`<span class="ms"><span class="dot"></span><b>${L.length}</b> slab${L.length>1?"s":""} listed now</span>`);
+  if(!btn||!ld)return;btn.hidden=false;if(!L.length){btn.insertAdjacentHTML("beforeend",'<span class="ms">no listings right now</span>');btn.addEventListener("click",()=>{ld.innerHTML='<div class="cmpbox stat"><h3>For sale on eBay, Vinted &amp; Whatnot</h3><button class="x" type="button" id="listx" aria-label="Close">&times;</button><p class="note" style="margin-top:0">No listings right now.</p><p class="note">Listings come from eBay, Vinted and Whatnot searches and show here once their photo matches a slab in the gallery. The list is refreshed a few times a day'+(LS.t?" (last checked "+new Date(LS.t*1000).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+")":"")+'.</p></div>';ld.showModal()});ld.addEventListener("click",e=>{if(e.target.id==="listx"||e.target===ld)ld.close()});return}btn.insertAdjacentHTML('beforeend',`<span class="ms"><span class="dot"></span><b>${L.length}</b> slab${L.length>1?"s":""} listed now</span>`);
   const hk=i=>[i.n,i.no,i.v,i.l,i.s,i.g].map(x=>String(x||"").toLowerCase()).join("|");const HIST=new Map();{const sn=new Set();for(const i of DATA)for(const x of (i.sl||[])){const k=hk(i),u=k+"|"+x.d+"|"+x.p+"|"+(x.n||i.c);if(sn.has(u))continue;sn.add(u);if(!HIST.has(k))HIST.set(k,[]);HIST.get(k).push(x)}for(const a of HIST.values())a.sort((x,y)=>String(x.d).localeCompare(String(y.d)))}
   for(const g of L){const it=BYC.get(g.c);g.h=it?(HIST.get(hk(it))||[]):[];g.s2=it?[it.n,it.no,it.s,it.v].join(" ").toLowerCase():""}
   let sort="new",q="",fg="",fp="",fs="",ft="",fh=false,fd=false,per=2;try{per=+localStorage.getItem("ygoLper")||(innerWidth<700?2:0)}catch(e){}
