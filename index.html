@@ -1725,7 +1725,7 @@ function setCover(e,p){const v=String(e[4]||"");
   if(v.startsWith("a:"))return `<img src="setart2/${encodeURIComponent(v.slice(2))}.webp" alt="" loading="lazy" onerror="this.remove()">`;
   if(v)return `<img class="cd" src="cards/${encodeURIComponent(v)}.webp" alt="" loading="lazy" onerror="this.remove()">`;
   return esc(p.split("-")[0].slice(0,6))}
-function openSetIndex(sortBy,q,cat){
+function openSetIndex(sortBy,q,cat,typ){
   const sd=$("#setd");if(!sd)return;
   if(sortBy)SETUI.s=sortBy;if(q!==undefined)SETUI.q=q;if(cat)SETUI.c=cat;
   const sb=SETUI.s,ql=(SETUI.q||"").toLowerCase();
@@ -1739,15 +1739,17 @@ function openSetIndex(sortBy,q,cat){
   const cmp={new:(a,b)=>(b.d).localeCompare(a.d)||b.got-a.got||a.n.localeCompare(b.n),pct:(a,b)=>b.got/b.tot-a.got/a.tot||b.got-a.got,got:(a,b)=>b.got-a.got||a.n.localeCompare(b.n),az:(a,b)=>a.n.localeCompare(b.n),close:(a,b)=>{const ma=a.got>=a.tot?1e9:a.tot-a.got,mb=b.got>=b.tot?1e9:b.tot-b.got;return ma-mb||b.got-a.got||a.n.localeCompare(b.n)}}[sb];
   rows.sort(cmp);
   const cats=[["all","All"],["en","English"],["jp","Japanese"],["rush","Rush Duel"],["other","Other"]].filter(([k])=>cnt[k]);
+  const gh=rows.map(r=>`<button type="button" class="setile setb${r.got>=r.tot?" done":""}" data-p="${esc(r.p)}"><span class="setcov">${setCover(r.e,r.p)}</span><b title="${esc(tName(r))}">${esc(tName(r))}</b><small>${esc(r.p)}${r.d?" \u00b7 "+esc(r.d.slice(0,4)):""}</small><span class="scprog"><i style="width:${Math.min(100,r.got/Math.max(1,r.tot)*100)}%"></i></span><small>${r.got} of ${r.tot}${r.plus?"+":""}${sb==="close"&&r.got<r.tot?" \u00b7 "+(r.tot-r.got)+(r.plus?"+":"")+" to go":""}</small></button>`).join("")||`<p class="note">No sets match.</p>`;
+  if(typ){const g=sd.querySelector(".setgrid");if(g){g.innerHTML=gh;return}}      // upd392: typing only redraws the tiles, so the search box (and the phone keyboard) is left alone
   sd.innerHTML=`<div class="cmpbox"><h3>Sets</h3><button class="x" type="button" id="setx" aria-label="Close">&times;</button>
     <p class="note" style="margin:0">Every set we have an ACE slab from, with its full card list. Tap one to see which cards are found.</p>
     <input id="setq" type="search" placeholder="Search sets" value="${esc(SETUI.q)}" style="width:100%;margin:10px 0 6px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--foil);font:inherit">
     <div class="scflt" data-g="c">${cats.map(([k,l])=>`<button type="button" data-c="${k}" aria-pressed="${k===SETUI.c}">${l} <small>${cnt[k]}</small></button>`).join("")}</div>
     <div class="scflt" data-g="s">${[["new","Newest"],["close","Closest to done"],["pct","Most complete"],["got","Most found"],["az","A to Z"]].map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${k===sb}">${l}</button>`).join("")}</div>
-    <div class="setgrid">${rows.map(r=>`<button type="button" class="setile setb${r.got>=r.tot?" done":""}" data-p="${esc(r.p)}"><span class="setcov">${setCover(r.e,r.p)}</span><b title="${esc(tName(r))}">${esc(tName(r))}</b><small>${esc(r.p)}${r.d?" \u00b7 "+esc(r.d.slice(0,4)):""}</small><span class="scprog"><i style="width:${Math.min(100,r.got/Math.max(1,r.tot)*100)}%"></i></span><small>${r.got} of ${r.tot}${r.plus?"+":""}${sb==="close"&&r.got<r.tot?" \u00b7 "+(r.tot-r.got)+(r.plus?"+":"")+" to go":""}</small></button>`).join("")||`<p class="note">No sets match.</p>`}</div></div>`;
+    <div class="setgrid">${gh}</div></div>`;
   if(!sd.open)sd.showModal();
   const inp=sd.querySelector("#setq");
-  inp.addEventListener("input",()=>{const v=inp.value,pos=inp.selectionStart;openSetIndex(null,v);const n=$("#setq");n.focus();n.setSelectionRange(pos,pos)});
+  inp.addEventListener("input",()=>openSetIndex(null,inp.value,undefined,true));
   sd.onclick=e=>{
     if(e.target.id==="setx"||e.target===sd){sd.close();return}
     const f=e.target.closest(".scflt button");if(f){openSetIndex(f.dataset.s,undefined,f.dataset.c);return}
