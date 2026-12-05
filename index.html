@@ -840,6 +840,7 @@ html.restoring{background:#06172c}
 @media (min-width:861px) and (max-width:1399px){#igbtn,#coffee{display:none!important}}
 </style>
 <style id="mobilecompact">
+.afcode.cp{white-space:nowrap;text-align:center;box-sizing:border-box;letter-spacing:.05em;font-size:13px;padding-left:2px;padding-right:2px}
 /* upd395: phones show slabs on first load: slimmer header, one-line affiliate bar, one-row stats, short scanner line */
 @media (max-width:860px){
   header.top{padding:0 0 2px!important}
@@ -856,6 +857,7 @@ html.restoring{background:#06172c}
   .afbar .aft{font-size:12.5px;line-height:1.25}
   .afbar .aft:last-child{flex:1 1 100%;font-size:11.5px;opacity:.85}
   .afcode{font-size:17px;padding:5px 11px}
+  .afcode.cp{font-size:12px;letter-spacing:.05em;padding-left:2px;padding-right:2px;white-space:nowrap;text-align:center;box-sizing:border-box}
   .strip{padding-bottom:8px!important}
   .strip .lede,.strip .wipnote{display:none}
   .strip .hstats{margin:6px 0 0;gap:2px 14px;flex-wrap:nowrap}
@@ -1737,7 +1739,7 @@ function openOrigin(){const i=BYC.get(ORIGIN);if(!i)return;
   if(eb)eb.addEventListener("click",()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>{taps=0},900);if(taps>=5){taps=0;openOrigin()}})})();
 
 /* ---------- price trend + set checklists ---------- */
-document.addEventListener("click",e=>{const ac=e.target.closest&&e.target.closest("#afcode");if(ac){const done=()=>{ac.textContent="COPIED \u2713";setTimeout(()=>{ac.textContent="LUCAS5"},1600)};try{navigator.clipboard.writeText("LUCAS5").then(done,done)}catch(x){done()}return}const b=e.target.closest&&e.target.closest("[data-icy]");if(b){const p=document.querySelector("#lb .pic");if(p)p.classList.toggle("thaw")}});
+document.addEventListener("click",e=>{const ac=e.target.closest&&e.target.closest("#afcode");if(ac){const done=()=>{ac.style.width=ac.offsetWidth+"px";ac.classList.add("cp");ac.textContent="COPIED \u2713";setTimeout(()=>{ac.textContent="LUCAS5";ac.classList.remove("cp");ac.style.width=""},1600)};try{navigator.clipboard.writeText("LUCAS5").then(done,done)}catch(x){done()}return}const b=e.target.closest&&e.target.closest("[data-icy]");if(b){const p=document.querySelector("#lb .pic");if(p)p.classList.toggle("thaw")}});
 function sparkHTML(pq){
   const w=220,h=44,v=pq.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,d0=pq[0][0],d1=pq[pq.length-1][0],dd=Math.max(1,d1-d0);
   const pts=pq.map(x=>((x[0]-d0)/dd*(w-8)+4).toFixed(1)+","+(h-4-(x[1]-lo)/sp*(h-8)).toFixed(1)).join(" ");
