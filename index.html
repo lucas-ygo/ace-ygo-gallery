@@ -466,7 +466,7 @@ body.hastray{padding-bottom:90px}
 .setile:hover,.setile:focus-visible{border-color:var(--gold)}.setile.done{border-color:var(--gold)}
 .setile .setcov{display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;padding:0;background:var(--case);border-radius:8px;overflow:hidden;color:var(--mist);font:800 20px var(--display)}
 .setile .setcov img{width:100%;height:100%;object-fit:contain}.setile .setcov img.cd{object-fit:contain;width:auto;max-width:100%}
-.setile b{min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
+.setile b{min-height:2.5em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
 .setile small{color:var(--mist);font-size:11px}.setile .scprog{height:5px;margin:3px 0 1px;background:rgba(127,150,180,.25)}.setile .scprog+small{margin-top:auto}
 .scflt{flex-wrap:wrap}
 .scl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:10px 0}
@@ -981,7 +981,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="Send to ACE shortlist"></dialog>
 
-<script src="data.js?v=ba338c1d84"></script>
+<script src="data.js?v=e4c59dc601"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1731,6 +1731,8 @@ function openSetIndex(sortBy,q,cat){
   const sb=SETUI.s,ql=(SETUI.q||"").toLowerCase();
   const have=new Map();for(const i of DATA){const p=spx(skn(i));if(SETN[p]){if(!have.has(p))have.set(p,new Set());have.get(p).add(skn(i))}}
   const all=Object.entries(SETN).map(([p,e])=>({p,e,n:e[1],tot:e[0],plus:e[2],d:e[3]||"",cat:setCat(p),got:(have.get(p)||new Set()).size}));
+  const sNm=n=>n.replace(/^Yu-Gi-Oh! Card Game x /,""),dupN={};for(const r of all){const k=sNm(r.n).toLowerCase();dupN[k]=(dupN[k]||0)+1}
+  const tName=r=>{const n=sNm(r.n);return dupN[n.toLowerCase()]>1?n+" ("+r.p+")":n};
   const cnt={all:all.length};for(const r of all)cnt[r.cat]=(cnt[r.cat]||0)+1;
   if(SETUI.c!=="all"&&!cnt[SETUI.c])SETUI.c="all";
   const rows=all.filter(r=>(SETUI.c==="all"||r.cat===SETUI.c)&&(!ql||(r.n+" "+r.p).toLowerCase().includes(ql)));
@@ -1742,7 +1744,7 @@ function openSetIndex(sortBy,q,cat){
     <input id="setq" type="search" placeholder="Search sets" value="${esc(SETUI.q)}" style="width:100%;margin:10px 0 6px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--foil);font:inherit">
     <div class="scflt" data-g="c">${cats.map(([k,l])=>`<button type="button" data-c="${k}" aria-pressed="${k===SETUI.c}">${l} <small>${cnt[k]}</small></button>`).join("")}</div>
     <div class="scflt" data-g="s">${[["new","Newest"],["close","Closest to done"],["pct","Most complete"],["got","Most found"],["az","A to Z"]].map(([k,l])=>`<button type="button" data-s="${k}" aria-pressed="${k===sb}">${l}</button>`).join("")}</div>
-    <div class="setgrid">${rows.map(r=>`<button type="button" class="setile setb${r.got>=r.tot?" done":""}" data-p="${esc(r.p)}"><span class="setcov">${setCover(r.e,r.p)}</span><b>${esc(r.n.replace(/^Yu-Gi-Oh! Card Game x /,""))}</b><small>${esc(r.p)}${r.d?" \u00b7 "+esc(r.d.slice(0,4)):""}</small><span class="scprog"><i style="width:${Math.min(100,r.got/Math.max(1,r.tot)*100)}%"></i></span><small>${r.got} of ${r.tot}${r.plus?"+":""}${sb==="close"&&r.got<r.tot?" \u00b7 "+(r.tot-r.got)+(r.plus?"+":"")+" to go":""}</small></button>`).join("")||`<p class="note">No sets match.</p>`}</div></div>`;
+    <div class="setgrid">${rows.map(r=>`<button type="button" class="setile setb${r.got>=r.tot?" done":""}" data-p="${esc(r.p)}"><span class="setcov">${setCover(r.e,r.p)}</span><b title="${esc(tName(r))}">${esc(tName(r))}</b><small>${esc(r.p)}${r.d?" \u00b7 "+esc(r.d.slice(0,4)):""}</small><span class="scprog"><i style="width:${Math.min(100,r.got/Math.max(1,r.tot)*100)}%"></i></span><small>${r.got} of ${r.tot}${r.plus?"+":""}${sb==="close"&&r.got<r.tot?" \u00b7 "+(r.tot-r.got)+(r.plus?"+":"")+" to go":""}</small></button>`).join("")||`<p class="note">No sets match.</p>`}</div></div>`;
   if(!sd.open)sd.showModal();
   const inp=sd.querySelector("#setq");
   inp.addEventListener("input",()=>{const v=inp.value,pos=inp.selectionStart;openSetIndex(null,v);const n=$("#setq");n.focus();n.setSelectionRange(pos,pos)});
