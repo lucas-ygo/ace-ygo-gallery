@@ -1017,7 +1017,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="Send to ACE shortlist"></dialog>
 
-<script src="data.js?v=048b7f3e30"></script>
+<script src="data.js?v=4f3676c591"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2368,7 +2368,7 @@ paintFav();
   for(const g of L){const it=BYC.get(g.c);g.h=it?(HIST.get(hk(it))||[]):[];g.s2=it?[it.n,it.no,it.s,it.v].join(" ").toLowerCase():""}
   let sort="new",q="",fg="",fp="",fs="",ft="",fh=false,fd=false,ff=false,per=2;try{per=(v=>v===null?(innerWidth<700?2:0):+v)(localStorage.getItem("ygoLper2"))}catch(e){}
   const kind=y=>y.v?"fix":y.a?"auc":y.w?"":(y.n||y.o)?"bin":"";const lotn=y=>y.m&&y.m.length>1?y.m.length:0;const lms=x=>{const m=x.l[0].m;return m&&m.length>1?m.map(c=>BYC.get(c)).filter(i=>i&&(i.th||i.im)).map(i=>i.th||i.im):[]};
-  const ltag=y=>{const k=kind(y);return (y.cr?`<span class="lty cr">&#9733; Sold by the creator</span>`:"")+(lotn(y)?`<span class="lty lot">${lotn(y)}-slab lot &middot; one price</span>`:"")+(k==="auc"?`<span class="lty auc">Auction &middot; ${y.st?"price when last checked":"current bid"}</span><span class="lend">${y.st?"Bids not tracked, it may be higher":y.b?y.b+" bid"+(y.b>1?"s":""):"No bids yet"}${y.e?" &middot; "+esc(LEFT(y.e)):""}</span>${y.bn?`<span class="lty bin">or Buy It Now ${esc(money(y.bn))}</span>`:""}`:k==="bin"?`<span class="lty bin">Buy It Now${y.o?" or Best Offer":""}</span>`:k==="fix"?`<span class="lty bin">Fixed price</span>`:"")};
+  const ltag=y=>{const k=kind(y);return (y.cr?`<span class="lty cr">&#9733; Sold by the creator</span>`:"")+(lotn(y)?`<span class="lty lot">${lotn(y)}-slab lot &middot; one price</span>`:"")+(k==="auc"?`<span class="lty auc">Auction &middot; ${y.st?"price when last checked":y.b?"current bid":"starting bid"}</span><span class="lend">${y.st?"Bids not tracked, it may be higher":y.b?y.b+" bid"+(y.b>1?"s":""):"No bids yet"}${y.e?" &middot; "+esc(LEFT(y.e)):""}</span>${y.bn?`<span class="lty bin">or Buy It Now ${esc(money(y.bn))}</span>`:""}`:k==="bin"?`<span class="lty bin">Buy It Now${y.o?" or Best Offer":""}</span>`:k==="fix"?`<span class="lty bin">Fixed price</span>`:"")};
   const lfx=i=>{const sub=[i.no,i.v,i.s].filter(Boolean).join(" \u00b7 ");return `<b>${esc(i.n||"")}</b>${sub?`<br><span class="lsub">${esc(sub)}</span>`:""}`};
   const lfacts=x=>{const m=x.l[0].m,its=(m&&m.length>1?m:[x.c]).map(c=>BYC.get(c)).filter(Boolean);return its.length>1?its.map(i=>`<b>${esc(i.n||"")}</b> <span class="lsub">${esc(i.no||"")}</span>`).join("<br>"):its.length?lfx(its[0]):esc(x.t||"")};
   const when=t=>{if(!t)return"";const m=Math.max(1,Math.round((Date.now()/1000-t)/60));return m<90?m+" min ago":m<2880?Math.round(m/60)+" hours ago":Math.round(m/1440)+" days ago"};
