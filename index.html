@@ -518,7 +518,7 @@ body.hastray{padding-bottom:90px}
 .lgrid:is([data-n="3"],[data-n="4"]) .lcard .lbtns{flex-direction:column;gap:4px}.lgrid:is([data-n="3"],[data-n="4"]) .lcard :is(.lgo,.lgal){font-size:10.5px;padding:4px 4px;text-align:center}
 .lfil{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}.lfil select{font:inherit;font-size:13px;background:var(--raise);color:var(--foil);border:1px solid var(--line);border-radius:10px;padding:7px 8px;min-width:0;flex:1 1 90px}
 .lfil .lchk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--foil);border:1px solid var(--line);border-radius:10px;padding:7px 10px;background:var(--raise);cursor:pointer}.lfil .lchk input{accent-color:var(--gold)}
-.lcard .lhist{font:inherit;font-size:12px;text-align:left;background:none;border:0;padding:0;color:var(--mist);cursor:pointer;line-height:1.3}.lcard .lhist b{color:var(--foil)}.lcard .lhist u{text-decoration-color:var(--gold-dim);text-underline-offset:2px}.lcard .lhist .dn{color:#3ddc84;font-weight:700}.lcard .lhist .up{color:#ff9f6b;font-weight:700}
+.lcard .lhist{font:inherit;font-size:12px;text-align:left;background:none;border:0;padding:0;color:var(--mist);cursor:pointer;line-height:1.3}.lcard .lhist b{color:var(--foil)}.lcard .lhist u{text-decoration-color:var(--gold-dim);text-underline-offset:2px}.lcard .lhist .dn{color:#3ddc84;font-weight:700}.lcard .lhist .up{color:#ff9f6b;font-weight:700}.lcard .lhl{font-size:12px;font-weight:600;color:var(--gold);white-space:nowrap;text-decoration:none}.lcard .lhl:hover{text-decoration:underline}.srow.hrow{align-items:center;flex-wrap:nowrap;margin:8px 0}.srow.hrow span{flex:1 1 0;min-width:0}.srow.hrow small{color:var(--mist);font-size:12px}.srow.hrow .slk{flex:none}.srow.hrow .nolnk{flex:none;margin-left:auto}
 .lgrid:is([data-n="3"],[data-n="4"]) .lcard .lhist .lh2{display:none}
 .hspark{width:100%;height:auto;display:block;margin:8px 0}.hspark .hl{fill:none;stroke:var(--gold);stroke-width:2}.hspark .hd{fill:var(--gold)}.hspark .hn{stroke:#3ddc84;stroke-width:1.5;stroke-dasharray:4 3}.hspark text{fill:var(--mist);font:11px var(--ui)}
 .lper{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lper button{font:inherit;font-size:13px;font-weight:700;background:var(--raise);color:var(--mist);border:0;padding:8px 11px;cursor:pointer}.lper button+button{border-left:1px solid var(--line)}.lper button[aria-pressed=true]{background:var(--gold);color:var(--abyss)}
@@ -1017,7 +1017,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="Send to ACE shortlist"></dialog>
 
-<script src="data.js?v=f7f7c2a4f7"></script>
+<script src="data.js?v=a3360a2812"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2365,7 +2365,7 @@ paintFav();
     g.l.push(x);g.f=Math.max(g.f,x.f||0);if(!g.g&&x.g)g.g=x.g}
   const L=[...G.values()];for(const g of L){g.l.sort((a,b)=>a.p-b.p);g.p=g.l[0].p;g.t=g.l[0].t}
   if(!btn||!ld)return;btn.hidden=false;if(!L.length){btn.insertAdjacentHTML("beforeend",'<span class="ms">no listings right now</span>');btn.addEventListener("click",()=>{ld.innerHTML='<div class="cmpbox stat"><h3>For sale on eBay, Vinted &amp; Whatnot</h3><button class="x" type="button" id="listx" aria-label="Close">&times;</button><p class="note" style="margin-top:0">No listings right now.</p><p class="note">Listings come from eBay, Vinted and Whatnot searches and show here once their photo matches a slab in the gallery. The list is refreshed a few times a day'+(LS.t?" (last checked "+new Date(LS.t*1000).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+")":"")+'.</p></div>';ld.showModal()});ld.addEventListener("click",e=>{if(e.target.id==="listx"||e.target===ld)ld.close()});return}btn.insertAdjacentHTML('beforeend',`<span class="ms"><span class="dot"></span><b>${L.length}</b> slab${L.length>1?"s":""} listed now</span>`);
-  const hk=i=>[i.n,i.no,i.v,i.l,i.s,i.g].map(x=>String(x||"").toLowerCase()).join("|");const HIST=new Map();{const sn=new Set();for(const i of DATA)for(const x of (i.sl||[])){const k=hk(i),u=k+"|"+x.d+"|"+x.p+"|"+(x.n||i.c);if(sn.has(u))continue;sn.add(u);if(!HIST.has(k))HIST.set(k,[]);HIST.get(k).push(x)}for(const a of HIST.values())a.sort((x,y)=>String(x.d).localeCompare(String(y.d)))}
+  const hk=i=>[i.n,i.no,i.v,i.l,i.s,i.g].map(x=>String(x||"").toLowerCase()).join("|");const HIST=new Map();{const sn=new Set();for(const i of DATA)for(const x of (i.sl||[])){const k=hk(i),u=k+"|"+x.d+"|"+x.p+"|"+(x.n||i.c);if(sn.has(u))continue;sn.add(u);if(!HIST.has(k))HIST.set(k,[]);HIST.get(k).push(Object.assign({},x,{c:i.c}))}for(const a of HIST.values())a.sort((x,y)=>String(x.d).localeCompare(String(y.d)))}
   for(const g of L){const it=BYC.get(g.c);g.h=it?(HIST.get(hk(it))||[]):[];g.s2=it?[it.n,it.no,it.s,it.v].join(" ").toLowerCase():""}
   let sort="new",q="",fg="",fp="",fs="",ft="",fh=false,fd=false,ff=false,per=2;try{per=(v=>v===null?(innerWidth<700?2:0):+v)(localStorage.getItem("ygoLper2"))}catch(e){}
   const kind=y=>y.v?"fix":y.a?"auc":y.w?"":(y.n||y.o)?"bin":"";const lotn=y=>y.m&&y.m.length>1?y.m.length:0;const lms=x=>{const m=x.l[0].m;return m&&m.length>1?m.map(c=>BYC.get(c)).filter(i=>i&&(i.th||i.im)).map(i=>i.th||i.im):[]};
@@ -2384,7 +2384,7 @@ paintFav();
     const endk=x=>{const n=Date.now()/1000;let m=Infinity;for(const y of x.l)if(kind(y)==="auc"&&y.e&&y.e>n&&y.e<m)m=y.e;return m};
     r=r.slice().sort(sort==="end"?(a,b)=>{const x=endk(a),y=endk(b);return x===y?(b.f||0)-(a.f||0):x-y}:sort==="plow"?(a,b)=>a.p-b.p:sort==="phigh"?(a,b)=>b.p-a.p:sort==="grade"?(a,b)=>gnum(b)-gnum(a)||a.p-b.p:(a,b)=>(b.f||0)-(a.f||0));const cr=x=>x.l.some(y=>y.cr)?1:0;r=r.sort((a,b)=>cr(b)-cr(a));return r};
   const lhist=x=>{const h=x.h,last=h[h.length-1],d=(x.p-last.p)/last.p,pc=Math.round(Math.abs(d)*100);
-    return `<button type="button" class="lhist" data-c="${x.c}" title="Price history"><u>Last sold <b>${esc(money(last.p))}</b></u> <span class="lh2">&middot; ${esc(sDate(last.d))}</span>${pc>=3?` <span class="${d<0?"dn":"up"}">${pc}% ${d<0?"below":"above"}</span>`:""}</button>`};
+    return `<button type="button" class="lhist" data-c="${x.c}" title="Price history"><u>Last sold <b>${esc(money(last.p))}</b></u> <span class="lh2">&middot; ${esc(sDate(last.d))}${last.t==="best_offer"?" &middot; Best Offer":last.t==="auction"?" &middot; auction":""}</span>${pc>=3?` <span class="${d<0?"dn":"up"}">${pc}% ${d<0?"below":"above"}</span>`:""}</button>${last.u?` <a class="lhl" href="${esc("https://www.ebay.co.uk/itm/"+encodeURIComponent(last.u))}" target="_blank" rel="noopener noreferrer">view sale &#8599;</a>`:""}`};
   const hd=document.createElement("dialog");hd.id="histd";hd.setAttribute("aria-label","Price history");document.body.appendChild(hd);
   const spark=(h,cur)=>{const W=300,H=90,pad=14,v=h.map(x=>x.p).concat(cur),mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1,y=p=>H-pad-(p-mn)/rg*(H-2*pad),xs=i=>h.length>1?pad+i*(W-2*pad)/(h.length-1):W/2;
     const pts=h.map((a,i)=>[xs(i),y(a.p)]);
@@ -2394,8 +2394,9 @@ paintFav();
       <p class="note" style="margin-top:0">${esc(it?it.n+" \u00b7 "+it.no+" \u00b7 ACE "+it.g:"")}</p>
       <div class="stiles"><div class="stile"><b>${h.length}</b><span>sale${h.length>1?"s":""}</span></div><div class="stile"><b>${esc(moneyWhole(tot/h.length))}</b><span>average</span></div><div class="stile"><b>${esc(moneyWhole(x.p))}</b><span>listed now</span></div></div>
       ${spark(h,x.p)}
-      <div>${h.slice().reverse().map(s=>`<div class="srow"><b>${esc(money(s.p))}</b><span>${esc(sDate(s.d))}${s.t==="auction"?" \u00b7 auction":s.t==="best_offer"?" \u00b7 Best Offer listing":""}</span></div>`).join("")}</div>
-      <p class="note">From eBay sold listings for this card, finish and grade. A Best Offer sale may have gone for less than shown. Dashed line is the price listed now.</p></div>`;hd.showModal()};
+      <div>${h.slice().reverse().map(s=>{const ty=s.t==="auction"?"Auction":s.t==="best_offer"?"Best Offer (may have sold for less)":"Buy it now",who=s.c===c?"this slab":"another ACE slab, cert "+s.c;
+        return `<div class="srow hrow"><b>${esc(money(s.p))}</b><span>${esc(sDate(s.d))} \u00b7 ${esc(ty)}${s.n?" \u00b7 bundle of "+s.n:""}<br><small>Sold on eBay \u00b7 ${esc(who)}</small></span>${s.u?`<a class="slk" href="${esc("https://www.ebay.co.uk/itm/"+encodeURIComponent(s.u))}" target="_blank" rel="noopener noreferrer">View sale &#8599;</a>`:`<small class="nolnk">no link saved</small>`}</div>`}).join("")}</div>
+      <p class="note">From eBay sold listings for this card, finish and grade. A Best Offer sale may have gone for less than shown. Dashed line is the price listed now. &ldquo;View sale&rdquo; opens the sold eBay listing; eBay removes old sold pages after about 3 months.</p></div>`;hd.showModal()};
   hd.addEventListener("click",e=>{if(e.target.id==="histx"||e.target===hd)hd.close()});
   const lurl=y=>y.w?"https://www.whatnot.com/listing/"+btoa("ListingNode:"+String(y.id).slice(1)):y.v?"https://www.vinted.co.uk/items/"+String(y.id).slice(1):"https://www.ebay.co.uk/itm/"+y.id;
   const grid=()=>{const r=rows();$("#lcount").textContent=r.length+" of "+L.length+" slabs";
