@@ -758,7 +758,7 @@ footer p{margin:0 0 6px;max-width:80ch}
   <button class="coffee" id="galnav" type="button">&#127918; Gallery</button>
   <div class="hlinks hmain"><button class="coffee mtile" id="listbtn" type="button" hidden><span class="mt"><i>&#128722;</i>For sale</span></button>
   <button class="coffee mtile" id="salesbtn" type="button" hidden><span class="mt"><i>&#128183;</i>Sales</span></button></div>
-  <div class="hlinks"><button class="coffee" id="leadbtn" type="button">&#128269; Send a cert</button>
+  <div class="hlinks"><button class="coffee" id="leadbtn" type="button">&#128269; Send a cert</button><button class="coffee" id="reqbtn" type="button">&#128161; Request a feature</button>
   <button class="coffee" id="statsbtn" type="button" hidden>&#128202; Stats</button>
   <button class="coffee" id="setsbtn" type="button" hidden>&#128218; Sets</button>
   <span class="acewrap"><button class="coffee" id="acehub" type="button" aria-haspopup="true" aria-expanded="false">&#128230; ACE <small>&#9662;</small></button><div class="acepop" id="acepop" role="menu" hidden><button type="button" role="menuitem" data-ace="sl"><b>Shortlist</b><small>Cards you plan to send for grading</small></button><button type="button" role="menuitem" data-ace="subs"><b>Submissions</b><small id="acesubn">Track what you have sent in</small></button></div></span><button id="slbtn" type="button" style="display:none" tabindex="-1" aria-hidden="true"></button><button id="subbtn" type="button" style="display:none" tabindex="-1" aria-hidden="true"></button>
@@ -878,7 +878,7 @@ html.restoring{background:#06172c}
   .brand .eyebrow:before,.brand .eyebrow:after{display:none}
   header.top .brand h1{font-size:25px!important;line-height:1!important;white-space:nowrap;letter-spacing:.02em}
   header.top .hlinks,header.top .hlinks.hmain{display:contents!important}
-  #listbtn{order:1}#salesbtn{order:2}#statsbtn{order:3}#setsbtn{order:4}.acewrap{order:4}#leadbtn{order:5}
+  #listbtn{order:1}#salesbtn{order:2}#statsbtn{order:3}#setsbtn{order:4}.acewrap{order:4}#leadbtn{order:5}#reqbtn{order:5}
   #igbtn{order:7}#coffee{order:8}#installbtn{order:9}header.top .gbtn{order:10}
   header.top .coffee,header.top .mtile,header.top .hlinks.hmain .mtile{margin:0;min-height:0;flex-direction:row;align-items:center;gap:6px;padding:8px 11px;border:0;border-radius:8px;background:none;box-shadow:none;color:var(--foil);font:600 14px/1 var(--ui);transform:none}
   header.top .coffee:hover,header.top .mtile:hover{background:var(--raise);color:var(--gold);transform:none;box-shadow:none}
@@ -1054,12 +1054,12 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
     d.showModal()}
   function openMore(){const d=$("#mored");if(!d)return;
     d.innerHTML='<div class="mebox"><h2>More</h2>'+(shown("#setsbtn")?row("me","My profile","Saved, owned, alerts and account")+row("sets","Sets","Checklists for every set we hold a slab from"):"")+(shown("#statsbtn")?row("stats","Stats","Grades, sources and how the gallery is growing"):"")
-      +row("sl","ACE shortlist","Cards you are thinking of grading, by set code")+row("pend","ACE submissions","Track what you have sent in for grading")+row("lead","Send a cert","Tell the scanner about a cert we are missing")+row("theme","Theme","Choose ACE, Duel Monsters, GX, 5D’s or Vault",THN[document.documentElement.dataset.theme]||"ACE")
+      +row("sl","ACE shortlist","Cards you are thinking of grading, by set code")+row("pend","ACE submissions","Track what you have sent in for grading")+row("lead","Send a cert","Tell the scanner about a cert we are missing")+row("req","Request a feature","Tell me what you would like added or fixed")+row("theme","Theme","Choose ACE, Duel Monsters, GX, 5D’s or Vault",THN[document.documentElement.dataset.theme]||"ACE")
       +(href("#igbtn")?row("ig","Instagram","Highlights and new finds"):"")+(href("#coffee")?row("cof","Buy me a coffee","Helps keep the scanner running"):"")+(shown("#installbtn")?row("inst","Install app","Add the gallery to your home screen"):"")+'</div>';
     d.showModal()}
   const flt=(id)=>{closeAll();const b=$(id);if(b&&b.getAttribute("aria-pressed")!=="true")b.click();top()};
   const MA={me:()=>{closeAll();openMe()},fav:()=>flt("#favbtn"),own:()=>flt("#ownbtn"),bell:()=>{closeAll();click("#bell")},pend:()=>{closeAll();click("#subbtn")},acct:()=>{closeAll();click("#acct")},
-    sets:()=>{closeAll();click("#setsbtn")},sl:()=>{closeAll();click("#slbtn")},stats:()=>{closeAll();click("#statsbtn")},lead:()=>{closeAll();top();click("#leadbtn")},theme:()=>{closeAll();click("#theme")},
+    sets:()=>{closeAll();click("#setsbtn")},sl:()=>{closeAll();click("#slbtn")},stats:()=>{closeAll();click("#statsbtn")},lead:()=>{closeAll();top();click("#leadbtn")},req:()=>{closeAll();click("#reqbtn")},theme:()=>{closeAll();click("#theme")},
     ig:()=>{const h=href("#igbtn");if(h)window.open(h,"_blank","noopener")},cof:()=>{const h=href("#coffee");if(h)window.open(h,"_blank","noopener")},inst:()=>{closeAll();click("#installbtn")}};
   (function(){const h=$("#acehub"),pp=$("#acepop");if(!h||!pp)return;
     const sh=v=>{pp.hidden=!v;h.setAttribute("aria-expanded",String(!!v))};
@@ -1099,10 +1099,11 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="listd" aria-label="ACE Yu-Gi-Oh! slabs for sale on eBay"></dialog>
 <dialog id="acctd" aria-label="My account"></dialog>
 <dialog id="themed" aria-label="Choose a theme"></dialog>
+<dialog id="reqd" aria-label="Request a feature"></dialog>
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=80f8370676"></script>
+<script src="data.js?v=edd524a727"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2793,6 +2794,24 @@ var n=0,td=new Date().toISOString().slice(0,10);try{var ld=JSON.parse(localStora
 __busy(msg,"Sending...");
 var who=(nm.value||"").replace(/[^A-Za-z0-9 _.@\-]/g,"").trim().slice(0,24);try{localStorage.setItem("leadname",who)}catch(x){}fetch("https://ntfy.sh/"+T,{method:"POST",body:v+((who||window.__uh)?" | "+who:"")+(window.__uh?" | u:"+window.__uh:"")}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("leadd",JSON.stringify({d:td,n:n+1}))}catch(x){}
 inp.value="";msg.textContent="Thanks! "+v+" is queued. If it's a Yu-Gi-Oh! slab it will appear within the hour.";if(window.goatcounter&&goatcounter.count)try{goatcounter.count({path:"lead-sent",title:"Cert lead sent",event:true})}catch(x){}}).catch(function(){msg.textContent="Couldn't send, please try again later."})})})();
+</script>
+<script>
+/* upd411: Request a feature. Free text goes to a private ntfy topic that the scanner reads (poll_feature_requests) and forwards to the owner's phone. */
+(function(){var b=document.getElementById("reqbtn"),d=document.getElementById("reqd");if(!b||!d)return;var T="ygo-slab-requests-63f80f89a6";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function open(){var nm="";try{nm=localStorage.getItem("leadname")||""}catch(x){}
+d.innerHTML='<div class="cmpbox stat"><h3>Request a feature</h3><button class="x" type="button" id="reqx" aria-label="Close">&times;</button><p class="note" style="margin-top:0">Something you would like added, changed or fixed? Write it here and it goes straight to the person who runs the scanner. You will not get a reply here, so add a handle if you would like one.</p><form id="reqf" autocomplete="off"><textarea id="reqt" maxlength="600" rows="5" placeholder="e.g. Let me filter For sale by set" aria-label="Your idea" style="width:100%;box-sizing:border-box;resize:vertical;min-height:110px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--foil);font:inherit"></textarea><input id="reqn" maxlength="24" placeholder="Your name or handle (optional)" aria-label="Your name or handle, optional" value="'+esc(nm)+'" style="width:100%;box-sizing:border-box;margin-top:8px;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--foil);font:inherit"><div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn gold" type="submit">Send</button><span id="reqc" style="color:var(--mist);font-size:12px">0 / 600</span><span id="reqm" role="status"></span></div></form></div>';
+d.showModal();var t=document.getElementById("reqt");setTimeout(function(){try{t.focus()}catch(x){}},50)}
+b.addEventListener("click",open);
+d.addEventListener("click",function(e){if(e.target===d||e.target.id==="reqx")d.close()});
+d.addEventListener("input",function(e){if(e.target.id==="reqt"){var c=document.getElementById("reqc");if(c)c.textContent=e.target.value.length+" / 600"}});
+d.addEventListener("submit",function(e){e.preventDefault();var t=document.getElementById("reqt"),n=document.getElementById("reqn"),m=document.getElementById("reqm"),v=(t.value||"").replace(/\s+/g," ").trim();
+if(v.length<8){m.textContent="Please write a little more.";return}
+var td=new Date().toISOString().slice(0,10),k=0;try{var r=JSON.parse(localStorage.getItem("reqd")||"{}");k=r.d===td?+r.n||0:0;if(k>=5){m.textContent="Thanks, that is plenty for today!";return}}catch(x){}
+var who=(n.value||"").replace(/[^A-Za-z0-9 _.@\-]/g,"").trim().slice(0,24);try{localStorage.setItem("leadname",who)}catch(x){}
+var btn=d.querySelector("button[type=submit]");btn.disabled=true;m.textContent="Sending...";
+fetch("https://ntfy.sh/"+T,{method:"POST",body:JSON.stringify({t:v.slice(0,600),n:who,u:window.__uh||""})}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("reqd",JSON.stringify({d:td,n:k+1}))}catch(x){}
+d.querySelector("form").innerHTML='<p style="margin:12px 0"><b>Thanks, that has been sent.</b> I read every one.</p>'}).catch(function(){btn.disabled=false;m.textContent="Could not send, please try again later."})})})();
 </script>
 </body>
 </html>
