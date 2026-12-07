@@ -653,6 +653,35 @@ footer p{margin:0 0 6px;max-width:80ch}
   #slistd details{border-top:1px solid var(--line);padding:8px 0}#slistd summary{cursor:pointer}
   #slistd .btn.sm{padding:6px 10px;font-size:13px}
   #slistd .lnk{background:none;border:0;padding:0;color:var(--gold);font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
+  /* upd408: shortlist restyle to match Submissions */
+  #slistd .cmpbox>.note{margin:0 0 12px!important;color:var(--mist);font-size:14px;line-height:1.45}
+  #slistd .slf{grid-template-columns:minmax(0,1fr);box-sizing:border-box;max-width:100%;gap:10px;margin:0 0 18px;padding:14px;border-radius:18px;background:var(--case)}
+  #slistd .slf input,#slistd .slf select{padding:12px 14px;border-radius:12px;font-size:15px}
+  #slistd .slf .r{flex-wrap:nowrap}#slistd .slf .r:has(.slrar),#slistd .slf .r:has(#slrar){flex-wrap:wrap}
+  #slistd #slgo,#slistd #sladd,#slistd #slsent,#slistd #slbulkgo{background:var(--gold);border-color:var(--gold);color:var(--abyss);font-weight:700}
+  #slistd .slf .btn{flex:none;padding:12px 18px;border-radius:12px}
+  #slistd .slf .r>input,#slistd .slf .r>select{flex:1 1 0;min-width:0}#slistd .slf #slqty{flex:0 0 80px}
+  #slistd .slbar #slsn{flex:1 1 120px;min-width:0}#slistd .slbar #slsent{padding:11px 14px;white-space:nowrap}
+  #slistd .slf details{border-top:0;padding:2px 0 0}#slistd .slf summary{color:var(--gold);font-size:14px}
+  #slistd .slh img{width:72px;border-radius:6px}
+  #slistd .slpick{border-radius:12px;background:var(--abyss)}#slistd .slpick button{padding:11px 14px}
+  #sllist>h4{margin:4px 0 2px!important;font-size:19px}
+  #sllist>.note{margin:0 0 12px!important;color:var(--mist);font-size:13px}
+  #sllist .slbt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+  #sllist .slbt select,#sllist .slbt input{flex:1 1 150px;min-width:0;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--abyss);color:var(--foil);font:inherit;font-size:14px}
+  #sllist .slbt .btn.sm{flex:none;padding:10px 16px;border-radius:999px;font-size:14px;background:var(--abyss)}
+  #slistd .slgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+  #slistd .slt{padding:10px;gap:3px;border-radius:16px;background:var(--case);transition:border-color .15s}
+  #slistd .slt:hover,#slistd .slt:has(input:checked){border-color:var(--gold)}#slistd .slt:has(input:checked){box-shadow:0 0 0 1px var(--gold)}
+  #slistd .slt>img{border-radius:8px}#slistd .slt .slnm{font-size:14px;margin-top:6px}
+  #slistd .slt details{border-top:0;margin-top:6px;padding:0}#slistd .slt summary{display:inline-block;padding:5px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:700;list-style:none}
+  #slistd .slt details[open] summary{border-color:var(--gold)}
+  #slistd .sli{padding:12px;margin:0 0 10px;border:1px solid var(--line);border-radius:16px;background:var(--case)}#slistd .sli>img{width:58px;border-radius:6px}
+  #slistd .slbar{padding:12px 14px;border-radius:16px;gap:10px;background:var(--case);border-color:var(--gold);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+  #slistd .slbar b{font-size:14px}#slistd .slbar input[type=text],#slistd .slbar #slsn{padding:11px 14px;border-radius:12px}
+  #slistd .slbar .btn{flex:none;padding:11px 18px;border-radius:12px}
+  #slistd .slbar label{font-size:13px;color:var(--mist)}
+  #slistd .slact{gap:8px;margin-top:12px}
   /* upd405: ACE menu (Shortlist / Submissions) and the Submissions page */
   .acewrap{position:relative;display:inline-block}.acewrap .coffee small{font-size:.8em;opacity:.8}
   .acepop{position:absolute;z-index:70;top:calc(100% + 6px);left:0;min-width:260px;background:var(--raise);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:6px;display:flex;flex-direction:column}
@@ -1072,7 +1101,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=509c4eba82"></script>
+<script src="data.js?v=0d10956619"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2077,7 +2106,7 @@ function drawForm(){
     <select id="sled" aria-label="Edition">${ED.map(x=>`<option${x===S.lastEd?" selected":""}>${x}</option>`).join("")}</select>
     <input id="slqty" type="number" min="1" max="99" value="1" aria-label="How many" style="flex:0 1 80px"></div>
     <div class="r"><input id="slnote" maxlength="120" placeholder="Note or reason (optional)" aria-label="Note"><button class="btn" type="button" id="sladd">Add to shortlist</button><button class="btn" type="button" id="slclr">Cancel</button></div>`
-    :`<div class="r"><input id="slq" placeholder="Card name or set code" value="${esc(keep)}" autocapitalize="off" autocomplete="off" aria-label="Card name or set code"><button class="btn" type="button" id="slgo">Look up</button></div>`;
+    :`<div class="r"><input id="slq" placeholder="Search a card name or set code" value="${esc(keep)}" autocapitalize="off" autocomplete="off" aria-label="Card name or set code"><button class="btn" type="button" id="slgo">Search</button></div>`;
   const hl=!r&&S.names?`<div class="slpick">${S.names.map((x,i)=>`<button type="button" data-nm="${i}"><b>${esc(x.n)}</b> <small>${x.k} printing${x.k===1?"":"s"}</small></button>`).join("")}</div>`:!r&&S.hits?`<div class="slpick">${S.hits.map((h,i)=>`<button type="button" data-hit="${i}"><b>${esc(h.c?h.c[1]:h.name)}</b> <small>${esc(h.c?h.c[0]:h.code)} · ${esc(h.c?h.j.n:h.sn)}</small></button>`).join("")}</div>`:!r&&S.sets?`<div class="slpick">${S.sets.map(x=>`<button type="button" data-set="${esc(x.p)}"><b>${esc(x.n)}</b> <small>${esc(x.p)}</small></button>`).join("")}</div>`:"";
   const alt=!r&&S.hits&&S.alt?`<p class="note" style="margin:8px 0 2px">Other cards with this name in them:</p><div class="slpick" style="max-height:140px">${S.alt.map((x,i)=>`<button type="button" data-alt="${i}"><b>${esc(x.n)}</b> <small>${x.k} printing${x.k===1?"":"s"}</small></button>`).join("")}</div>`:"";
   const pick=(S.pick&&!r?`<input id="slf" placeholder="Filter ${esc(S.pick.j.n)} by name" style="width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--abyss);color:var(--foil);font:inherit"><div class="slpick" id="slpk"></div>`:"");
@@ -2105,7 +2134,7 @@ function drawSubs(){
 function draw(){const d=$("#slistd");if(!d)return;
   if(!d.querySelector("#slform")){d.innerHTML=`<div class="cmpbox"><h3>ACE</h3><button class="x" type="button" id="slx" aria-label="Close">&times;</button>
     <div class="acetabs" role="tablist" aria-label="ACE"><button type="button" role="tab" aria-selected="true" data-acetab="sl">Shortlist</button><button type="button" role="tab" aria-selected="false" data-acetab="subs">Submissions<b class="acen" hidden></b></button></div>
-    <p class="note" style="margin:0">Cards you are thinking of sending to ACE for grading. Add them by card name or set code, with card art. Your list stays private: it is saved in this browser, and syncs between your devices if you sign in.</p><div id="slform"></div><div id="sllist"></div><div id="slsubs"></div></div>`}
+    <p class="note" style="margin:0">Cards you are thinking of sending to ACE. Saved privately in this browser, and synced between your devices if you sign in.</p><div id="slform"></div><div id="sllist"></div><div id="slsubs"></div></div>`}
   if(!d.__eo){d.__eo=1;d.addEventListener("toggle",e=>{const t=e.target;if(t.dataset&&t.dataset.eo){t.open?S.eo.add(t.dataset.eo):S.eo.delete(t.dataset.eo)}},true)}
   drawForm();drawList();drawSubs();
   if(!SLN&&!S.nl){S.nl=1;slNames().then(()=>{try{drawForm();drawList()}catch(e){}})}}
