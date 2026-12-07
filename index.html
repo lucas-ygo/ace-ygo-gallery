@@ -687,6 +687,13 @@ footer p{margin:0 0 6px;max-width:80ch}
   #subd .psec{margin:16px 0 6px;color:var(--mist);font:700 12px/1.2 inherit;text-transform:uppercase;letter-spacing:.08em}
   #subd .plist{list-style:none;margin:0;padding:0}#subd .plist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}#subd .plist li:last-child{border-bottom:0}#subd .plist li.got{color:var(--gold)}
   #subd .pim{flex:none;width:46px;display:block}#subd .pim img{display:block;width:46px;height:auto;aspect-ratio:421/614;object-fit:cover;border-radius:5px;background:var(--abyss)}#subd .pim:not(:has(img)){display:none}#subd .pit{flex:1;min-width:0}
+  #subd .pfind{margin-top:10px}#subd .pfq{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--abyss);color:var(--foil);font:inherit}
+  #subd .pfr{margin-top:8px;max-height:340px;overflow:auto}#subd .pfr:empty{display:none}#subd .pfh{margin:6px 2px;color:var(--mist);font-size:13px}
+  #subd .pfrow{display:flex;align-items:center;gap:12px;width:100%;padding:8px;margin:0 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--abyss);color:var(--foil);font:inherit;text-align:left;cursor:pointer}#subd .pfrow:hover,#subd .pfrow:focus-visible{border-color:var(--gold)}
+  #subd .pfrow .pim{display:block;width:40px}#subd .pfrow .pim img{width:40px}#subd .pfrow .pim:not(:has(img)){display:block;height:58px;border-radius:5px;background:var(--case)}#subd .pfrow b{display:block;font-size:14px}#subd .pfrow small{color:var(--mist);font-size:12px}
+  #subd .pfc{padding:12px;border:1px solid var(--gold);border-radius:14px;background:var(--abyss)}#subd .pfcard{display:flex;gap:12px;align-items:center}#subd .pfcard .pim{display:block;width:64px}#subd .pfcard .pim img{width:64px}
+  #subd .pfsel{display:flex;gap:8px;margin:12px 0}#subd .pfsel select{flex:1;min-width:0;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--case);color:var(--foil);font:inherit}
+  #subd .pfbtn{display:flex;gap:8px}#subd .pfbtn .btn{flex:1}
   #subd .pdet{display:block;color:var(--mist);font-size:12px;font-weight:400}
   #subd .pcert{display:flex;gap:8px;margin-top:10px}#subd .pcert input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--abyss);color:var(--foil);font:inherit}
   #subd .pshot{display:block;margin:10px 0 0;padding:11px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--gold);font-size:14px;cursor:pointer}
@@ -1065,7 +1072,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=be5823a93c"></script>
+<script src="data.js?v=944c508750"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2150,6 +2157,21 @@ function open(){
   d.onkeydown=e=>{if(e.key!=="Enter")return;const t=e.target;if(t.id==="slq"){e.preventDefault();lookup(t.value)}else if(t.id==="slnote"||t.id==="slqty"){e.preventDefault();const b=$("#sladd");if(b)b.click()}}}
 const b=$("#slbtn");if(b)b.addEventListener("click",open);
 window.__slOpen=open;window.__slImgT=slImgT;window.__slNames=slNames;
+async function slPrintsOf(i){const N=await slNames(),ix=await slIndex(),d=N.d[i];return d[1].slice(0,80).map(code=>{const p=spfx(code),e=ix[p];return{code,name:N.n[i],pid:String(d[0]),sn:(e?e[0]:p)+(e&&e[1]?" ("+e[1]+")":"")}})}
+window.__slApi={ED,prints:slPrintsOf,
+  async find(raw){raw=String(raw||"").trim();if(raw.length<2)return{kind:"none"};const Q=norm(raw);
+    if(!/\s/.test(raw)&&/\d/.test(Q)){const r=await byCode(Q);
+      if(r&&r.c)return{kind:"prints",rows:[{code:r.c[0],name:r.c[1],pid:String(r.c[3]||""),sn:r.j.n}]};
+      if(r&&r.set)return{kind:"prints",head:"Cards in "+r.set.j.n,rows:r.set.j.c.slice(0,80).map(c=>({code:c[0],name:c[1],pid:String(c[3]||""),sn:r.set.j.n}))}}
+    const N=await slNames();if(!N.n.length)return{kind:"none"};
+    let w=raw.toLowerCase().replace(/[^a-z0-9\u00c0-\u024f' &#!-]+/g," ").split(/\s+/).filter(Boolean);
+    while(w.length){const idx=[];for(let i=0;i<N.n.length;i++){const h=N.n[i].toLowerCase();if(w.every(t=>h.includes(t)))idx.push(i)}
+      if(idx.length){idx.sort((a,b)=>{const ea=N.n[a].toLowerCase()===w.join(" ")?0:1,eb=N.n[b].toLowerCase()===w.join(" ")?0:1;return ea-eb||N.d[b][1].length-N.d[a][1].length});
+        if(idx.length===1||N.n[idx[0]].toLowerCase()===w.join(" "))return{kind:"prints",rows:await slPrintsOf(idx[0])};
+        return{kind:"names",rows:idx.slice(0,25).map(i=>({i,name:N.n[i],k:N.d[i][1].length,pid:String(N.d[i][0])}))}}
+      w=w.slice(0,-1)}
+    return{kind:"none"}},
+  async detail(code){const r=await byCode(norm(code));return r&&r.c?{rars:rarOpts(r),pid:String(r.c[3]||""),name:r.c[1],set:r.j.n,code:r.c[0]}:null}};
 {const d0=$("#slistd");if(d0)d0.addEventListener("click",e=>{const t=e.target.closest("[data-acetab]");if(t&&t.dataset.acetab==="subs"&&window.__openSubs){e.stopPropagation();window.__openSubs()}})}
 /* sync hooks used by the sign-in code */
 window.__slGet=()=>JSON.parse(JSON.stringify(SL));
@@ -2239,9 +2261,10 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
   const activeN=()=>pend.filter(p=>!isFin(p)).length;
   window.__subActiveN=activeN;
   window.__subInfo=()=>{const n=activeN();return n?n+" in progress":pend.length?"All complete":"Track what you have sent in"};
-  const pim=x=>{const cd=x.cd||{};let h="";
+  const pim=(x,sid,ci)=>{const cd=x.cd||{};let h="";
     if(x.s&&(x.s.th||x.s.im))h=`<img alt="" src="${esc(x.s.th||x.s.im)}" loading="lazy">`;
-    else if(window.__slImgT){const code=((String(cd.x||"").match(/[A-Z0-9]{2,6}-[A-Z]{0,3}\d{2,4}/)||[""])[0]),nm=String(cd.n||"").replace(/^\d+\s*x\s+/i,"");try{h=window.__slImgT(cd.p||"",nm,code)}catch(e){h=""}}
+    else if(window.__slImgT){const code=((String(cd.x||"").match(/[A-Z0-9]{2,6}-[A-Z]{0,3}\d{2,4}/)||[""])[0]),nm=String(cd.n||"").replace(/^\d+\s*x\s+/i,"");try{h=window.__slImgT(cd.p||"",nm,code)}catch(e){h=""}
+      if(!/<img/.test(h)&&code)return `<span class="pim" data-code="${esc(code)}" data-sid="${esc(sid||"")}" data-ci="${ci}"></span>`;h=/<img/.test(h)?h:""}
     return `<span class="pim">${h}</span>`};
   function renderPend(){const box=$("#acctpend");const n0=activeN();
     {const ab=$("#acctsubs small");if(ab)ab.textContent=n0?n0+" in progress":pend.length?"All complete":"Track what you have sent to ACE";const sn=$("#acesubn");if(sn)sn.textContent=window.__subInfo();document.querySelectorAll(".acen").forEach(b=>{b.hidden=!n0;b.textContent=n0})}
@@ -2252,10 +2275,10 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
     pend.forEach(p=>{const id=esc(p.id),{m,got,allIn}=subInfoOf(p);
       if(m)m.cards.forEach(x=>{if(x.s&&!own.has(x.s.c)){own.add(x.s.c);saveOwn();paintOwn()}});
       const ttl=`ACE submission${p.sn?" #"+esc(p.sn):""}`,sub=p.d?esc(dfmt(p.d)):"";
-      const ro=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${pim(x)}<div class="pit">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}`}</div></li>`).join("");
+      const ro=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${pim(x,p.id,i)}<div class="pit">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}`}</div></li>`).join("");
       if(p.done||allIn){
         fin.push(`<details class="pfin"><summary><span class="pft">✓ ${ttl}</span><small>${sub}${sub?" · ":""}${p.cards.length} card${p.cards.length===1?"":"s"}${got?" · "+got+" found in the gallery":""}</small></summary><ul class="plist">${ro}</ul><div class="pact">${p.done?`<button type="button" class="btn" data-preopen="${id}">Reopen to edit</button>`:""}${del("data-pdel",p.id)}</div></details>`);return}
-      const list=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${pim(x)}<div class="pit">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}`}</div>${del("data-prm",p.id+":"+i)}</li>`).join("");
+      const list=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${pim(x,p.id,i)}<div class="pit">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}`}</div>${del("data-prm",p.id+":"+i)}</li>`).join("");
       const cur=Math.min(3,Math.max(0,+p.st||0)),dd=p.ar&&p.tt?dueDate(p.ar,+p.tt):null;
       const due=dd?(()=>{const lf=Math.round((dd-new Date(new Date().toDateString()+" 12:00"))/864e5);return `<div class="pdue"><div><b>Expected back by ${esc(dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}</b><small>${lf>1?"About "+lf+" days to go.":lf===1?"Due tomorrow.":lf===0?"Due today.":"That date has passed, check your ACE account."} An estimate: weekdays only, UK bank holidays skipped.</small></div><a href="#" class="pcal" data-pcal="${id}">Add to calendar</a></div>`})():`<div class="pdue none"><small>Add the arrival date and service level below to see when it is due back.</small></div>`;
       const odd=p.sl||(p.tt&&!SLV.some(s=>s[1]===+p.tt));
@@ -2264,14 +2287,19 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
         ${due}
         <div class="pdt"><label>Submission # <small>(optional)</small><input class="psn" data-sn="${id}" maxlength="20" value="${esc(p.sn||"")}" placeholder="e.g. 991800" aria-label="Submission number"></label><label>Arrived at ACE<input type="date" data-ar="${id}" value="${esc(p.ar||"")}"></label><label>Service level<select data-tt="${id}"><option value="">Choose...</option>${SLV.map(s=>`<option value="${s[1]}"${!p.sl&&+p.tt===s[1]?" selected":""}>${s[0]} · ${s[1]} working days${s[2]?" (members)":""}</option>`).join("")}<option value="o"${odd?" selected":""}>Other...</option></select></label>${odd?`<label>Working days<input type="number" inputmode="numeric" min="1" max="120" data-tto="${id}" value="${esc(p.tt||"")}" placeholder="e.g. 20"></label>`:""}</div>
         <div class="psec">Cards</div><ul class="plist">${list||`<li class="pdet">No cards yet. Add them below.</li>`}</ul>
-        ${p.c?"":`<form class="pcert padc" data-sid="${id}"><input maxlength="60" placeholder="Add a card to this submission" aria-label="Card name"><button class="btn" type="submit">Add</button></form><label class="pshot small">📷 Add from a screenshot<input type="file" class="pshotin" data-sid="${id}" accept="image/*" hidden></label>`}
+        ${p.c?"":`<div class="pfind" data-sid="${id}"><input class="pfq" maxlength="60" placeholder="Add a card: type its name or set code" autocomplete="off" autocapitalize="off" aria-label="Search for a card to add"><div class="pfr" aria-live="polite"></div></div><label class="pshot small">📷 Add from a screenshot<input type="file" class="pshotin" data-sid="${id}" accept="image/*" hidden></label>`}
         <div class="psec">Certs</div>
         ${p.c?`<div class="pbadge${got&&got===p.cards.length?" ok":""}">${got?`✓ Found ${got} of ${p.cards.length} card${p.cards.length>1?"s":""} · added to your collection`:`Cert ${p.c} sent · waiting for ACE's page to go live`}${got&&got<p.cards.length?`<br><small>The rest show up as the scanner reads the certs around ${p.c}. This refreshes about every 20 minutes.</small>`:""}</div>${+p.st===3?`<button type="button" class="btn pmark" data-pdone="${id}">✓ Mark as done</button>`:""}${m&&m.extra.length?`<p class="pdet" style="margin:8px 0 0">Also found next to it: ${m.extra.map(x=>`<span class="subnb"><button type="button" data-c="${x.c}">${esc(x.n)} (${x.c})</button></span>`).join(", ")}</p>`:""}`
         :`<form class="pcert" data-pid="${id}"><input inputmode="numeric" maxlength="7" placeholder="Cert number" aria-label="Cert number"><button class="btn" type="submit">Send cert</button></form><p class="pdet" style="margin:6px 0 0">Once ACE assigns your certs, send just one from this submission. We'll find the rest.</p>`}</div>`)});
     box.innerHTML=(pend.length?`<div class="psum"><b>${act.length}</b> in progress${fin.length?` · <b>${fin.length}</b> complete`:""}</div>`:`<div class="pempty"><b>No submissions yet</b><p>Group the cards you have sent to ACE into one submission and follow it from posted to returned. Once ACE gives you certs you only need to send one: the scanner finds the others next to it.</p></div>`)
       +act.join("")
       +`<div class="padd"><button type="button" class="btn gold" id="pendnew">＋ Start a submission</button><label class="pshot">📷 Or add one from a screenshot of your ACE submission<input type="file" id="pendshot" accept="image/*" hidden></label><p id="pendmsg" class="note" style="margin:8px 0 0"></p></div>`
-      +(fin.length?`<div class="psec" style="margin-top:18px">Completed (${fin.length})</div>${fin.join("")}`:"")}
+      +(fin.length?`<div class="psec" style="margin-top:18px">Completed (${fin.length})</div>${fin.join("")}`:"");
+    hydratePims(box)}
+  function hydratePims(box){const api=window.__slApi;if(!api||!window.__slImgT)return;let dirty=0,left=0;
+    const els=[...box.querySelectorAll(".pim[data-code]")];if(!els.length)return;left=els.length;
+    els.forEach(async el=>{try{const d=await api.detail(el.dataset.code);if(d&&d.pid){const h=window.__slImgT(d.pid,d.name,d.code);if(/<img/.test(h)){el.innerHTML=h;const pp=pend.find(q=>q.id===el.dataset.sid),cd=pp&&pp.cards[+el.dataset.ci];if(cd&&!cd.p){cd.p=d.pid;dirty=1}}}}catch(e){}
+      if(--left===0&&dirty)savePend()})}
   /* ACE > Submissions page (works without signing in; syncs when signed in) */
   const sbd=$("#subd");
   function openSubs(){if(!sbd)return;const o=$("#slistd");if(o&&o.open)o.close();
@@ -2279,6 +2307,27 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
       <div class="acetabs" role="tablist" aria-label="ACE"><button type="button" role="tab" aria-selected="false" data-acetab="sl">Shortlist</button><button type="button" role="tab" aria-selected="true" data-acetab="subs">Submissions<b class="acen" hidden></b></button></div>
       <div id="acctpend" class="pend"></div></div>`;
     if(!sbd.open)sbd.showModal();renderPend();if(window.__slNames)window.__slNames().then(()=>{if(sbd.open)renderPend()})}
+  /* look up a card to add to a submission (name or set code, with card art) */
+  function pfInit(){const api=()=>window.__slApi,im=(pid,n)=>window.__slImgT?window.__slImgT(pid,n,""):"";
+    const row=(attr,v,pid,t1,t2)=>`<button type="button" class="pfrow" ${attr}="${esc(v)}"><span class="pim">${im(pid,t1)}</span><span class="pit"><b>${esc(t1)}</b><small>${esc(t2)}</small></span></button>`;
+    const showRes=(host,r,q)=>{host._r=r;
+      if(r.kind==="names")host.innerHTML=`<p class="pfh">${r.rows.length} card${r.rows.length===1?"":"s"} match. Pick yours.</p>`+r.rows.map(x=>row("data-pfn",x.i,x.pid,x.name,x.k+" printing"+(x.k===1?"":"s"))).join("");
+      else if(r.kind==="prints")host.innerHTML=`<p class="pfh">${esc(r.head||"Pick the printing you sent")}</p>`+r.rows.map((x,i)=>row("data-pfp",i,x.pid,x.name,x.code+" \u00b7 "+x.sn)).join("");
+      else host.innerHTML=`<p class="pfh">No card found for \u201c${esc(q)}\u201d. Try the card name or a set code like LOB-EN001.</p><button type="button" class="btn sm" data-pftxt="1">Add \u201c${esc(q)}\u201d as plain text</button>`};
+    let tm=null;
+    sbd.addEventListener("input",e=>{const inp=e.target.closest(".pfq");if(!inp)return;const host=inp.parentNode.querySelector(".pfr");clearTimeout(tm);
+      if(inp.value.trim().length<2){host.innerHTML="";return}
+      tm=setTimeout(async()=>{const q=inp.value.trim();if(!api()){host.innerHTML='<p class="pfh">Card search is still loading, try again in a moment.</p>';return}
+        host.innerHTML='<p class="pfh">Searching\u2026</p>';let r;try{r=await api().find(q)}catch(er){r={kind:"none"}}if(inp.value.trim()!==q)return;showRes(host,r,q)},300)});
+    const addCard=(sid,c)=>{const pp=pend.find(q=>q.id===sid);if(!pp||(pp.cards||[]).length>=40)return;pp.cards.push(c);savePend();renderPend()};
+    sbd.addEventListener("click",async e=>{const wrap=e.target.closest(".pfind");if(!wrap)return;const host=wrap.querySelector(".pfr"),inp=wrap.querySelector(".pfq"),sid=wrap.dataset.sid;
+      const nb=e.target.closest("[data-pfn]"),pb=e.target.closest("[data-pfp]"),tb=e.target.closest("[data-pftxt]"),ab=e.target.closest("[data-pfadd]"),cb=e.target.closest("[data-pfcancel]");
+      if(nb){const rows=await api().prints(+nb.dataset.pfn);showRes(host,{kind:"prints",rows},"")}
+      else if(pb){const x=host._r.rows[+pb.dataset.pfp];host.innerHTML='<p class="pfh">Loading\u2026</p>';const d=await api().detail(x.code),rars=d?d.rars:[];host._pick=x;
+        host.innerHTML=`<div class="pfc"><div class="pfcard"><span class="pim">${im(x.pid,x.name)}</span><span class="pit"><b>${esc(x.name)}</b><small>${esc(x.code)} \u00b7 ${esc(x.sn)}</small></span></div><div class="pfsel"><select class="pfrar" aria-label="Rarity"><option value="">Rarity not chosen</option>${rars.map(r=>`<option>${esc(r)}</option>`).join("")}</select><select class="pfed" aria-label="Edition">${api().ED.map(o=>`<option>${esc(o)}</option>`).join("")}</select></div><div class="pfbtn"><button type="button" class="btn gold" data-pfadd="1">Add to submission</button><button type="button" class="btn" data-pfcancel="1">Back</button></div></div>`}
+      else if(ab){const x=host._pick,rar=host.querySelector(".pfrar").value,ed=host.querySelector(".pfed").value;addCard(sid,{n:x.name.slice(0,60),x:[x.code,rar,ed&&ed!=="Not sure"?ed:""].filter(Boolean).join(" \u00b7 "),p:x.pid})}
+      else if(cb){showRes(host,host._r,inp.value.trim())}
+      else if(tb){const q=inp.value.trim().slice(0,60);if(q)addCard(sid,{n:q,x:""})}});}
   window.__openSubs=openSubs;
   {const sb=$("#subbtn");if(sb)sb.addEventListener("click",openSubs)}
   async function hashOf(uid){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(uid));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}catch(e){return""}}
@@ -2376,6 +2425,7 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
     fetch("https://ntfy.sh/ygo-slab-leads-de80f655be",{method:"POST",body:v+((who||uh)?" | "+who:"")+(uh?" | u:"+uh:"")}).then(r=>{if(!r.ok)throw 0;p.c=+v;own.add(+v);saveOwn();paintOwn();savePend();renderPend();const m=$("#pendmsg");if(m)m.textContent="Thanks! "+v+" is queued, and the certs next to it are checked straight after. Your cards appear here as the scanner finds them."}).catch(()=>{if(msg)msg.textContent="Couldn't send, please try again later."})};
   ad.addEventListener("submit",pSubmit);
   if(sbd){sbd.addEventListener("click",pClick);sbd.addEventListener("change",pChange);sbd.addEventListener("submit",pSubmit);
+    pfInit();
     sbd.addEventListener("click",e=>{if(e.target.id==="subx"||e.target===sbd){sbd.close();return}
       const t=e.target.closest("[data-acetab]");if(t&&t.dataset.acetab==="sl"){sbd.close();if(window.__slOpen)window.__slOpen();return}
       const b=e.target.closest(".subnb button");if(b){const c=+b.dataset.c,k=view.findIndex(x=>x.c===c);openLB(k,k<0?BYC.get(c):undefined)}})}
