@@ -686,6 +686,7 @@ footer p{margin:0 0 6px;max-width:80ch}
   #subd .pdt input,#subd .pdt select{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--abyss);color:var(--foil);font:inherit;font-size:14px;color-scheme:dark}
   #subd .psec{margin:16px 0 6px;color:var(--mist);font:700 12px/1.2 inherit;text-transform:uppercase;letter-spacing:.08em}
   #subd .plist{list-style:none;margin:0;padding:0}#subd .plist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}#subd .plist li:last-child{border-bottom:0}#subd .plist li.got{color:var(--gold)}
+  #subd .pim{flex:none;width:46px;display:block}#subd .pim img{display:block;width:46px;height:auto;aspect-ratio:421/614;object-fit:cover;border-radius:5px;background:var(--abyss)}#subd .pim:not(:has(img)){display:none}#subd .pit{flex:1;min-width:0}
   #subd .pdet{display:block;color:var(--mist);font-size:12px;font-weight:400}
   #subd .pcert{display:flex;gap:8px;margin-top:10px}#subd .pcert input{flex:1;min-width:0;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--abyss);color:var(--foil);font:inherit}
   #subd .pshot{display:block;margin:10px 0 0;padding:11px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--gold);font-size:14px;cursor:pointer}
@@ -1064,7 +1065,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=e2ade2bf7d"></script>
+<script src="data.js?v=092127aa17"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1904,7 +1905,7 @@ function slPics(pid){pid=String(pid||"");if(pid==="arkana")return[SLARKIMG,SLARK
   if(/^\d+$/.test(pid))return["cards/"+encodeURIComponent(pid)+".webp",`https://images.ygoprodeck.com/images/cards/${+pid}.jpg`];
   return["",""]}
 /* one handler for every picture in the shortlist (form, list and submissions): first failure -> the other source, second -> a plain placeholder */
-document.addEventListener("error",ev=>{const im=ev.target;if(!im||im.tagName!=="IMG"||!im.matches("#slistd img[data-fb]"))return;
+document.addEventListener("error",ev=>{const im=ev.target;if(!im||im.tagName!=="IMG"||!im.matches("#slistd img[data-fb],#subd img[data-fb]"))return;
   if(im.dataset.fb&&im.getAttribute("src")!==im.dataset.fb){im.dataset.t=im.getAttribute("src");im.setAttribute("referrerpolicy","no-referrer");im.src=im.dataset.fb}else im.style.visibility="hidden"},true);
 /* upd327: some set-list rows have no art id (e.g. YGLD-ENB02 Dark Magician); look the art up by exact card name in sl/names.json */
 let SLNM=null,SLCM=null;
@@ -2127,7 +2128,7 @@ function open(){
     if(t.id==="slall"){const vis=sorted(),all=vis.every(i=>S.sel.has(i.id));vis.forEach(i=>all?S.sel.delete(i.id):S.sel.add(i.id));drawList();return}
     if(t.id==="slsent"){const ids=SL.l.filter(i=>S.sel.has(i.id));if(!ids.length)return;const nm=($("#slsn").value||"").trim()||("Submission "+new Date().toLocaleDateString("en-GB"));
       const sid=uid();SL.s.unshift({id:sid,name:nm,t:Date.now(),items:ids});SL.l=SL.l.filter(i=>!S.sel.has(i.id));S.sel.clear();S.subName="";S.open=sid;S.undo=null;
-      let tr="";if(window.__pendAdd&&S.track){tr=window.__pendAdd(nm,ids.map(i=>({n:(i.q>1?i.q+"x ":"")+i.name,x:[i.code,i.rar,i.ed&&i.ed!=="Not sure"?i.ed:""].filter(Boolean).join(" · ")})))?" It is now under ACE, Submissions.":" Couldn't add it to Pending at ACE (the limit is 12 submissions)."}
+      let tr="";if(window.__pendAdd&&S.track){tr=window.__pendAdd(nm,ids.map(i=>({n:(i.q>1?i.q+"x ":"")+i.name,x:[i.code,i.rar,i.ed&&i.ed!=="Not sure"?i.ed:""].filter(Boolean).join(" · "),p:i.pid||""})))?" It is now under ACE, Submissions.":" Couldn't add it to Pending at ACE (the limit is 12 submissions)."}
       slSave();S.msg=ids.reduce((a,i)=>a+(i.q||1),0)+" card(s) moved to “"+nm+"”."+tr;draw();return}
     if(t.id==="slcp"){copy(SL.l.map(ln).join("\n"));return}
     if(t.id==="slcsv"){dl("ace-shortlist.csv",csvOf(SL.l),"text/csv");return}
@@ -2148,7 +2149,7 @@ function open(){
   d.oninput=e=>{const t=e.target;if(t.id==="slf")fillPick();if(t.id==="slsn")S.subName=t.value;if(t.id==="slflt"){S.flt=t.value;const pos=t.selectionStart;drawList();const n=$("#slflt");if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}}};
   d.onkeydown=e=>{if(e.key!=="Enter")return;const t=e.target;if(t.id==="slq"){e.preventDefault();lookup(t.value)}else if(t.id==="slnote"||t.id==="slqty"){e.preventDefault();const b=$("#sladd");if(b)b.click()}}}
 const b=$("#slbtn");if(b)b.addEventListener("click",open);
-window.__slOpen=open;
+window.__slOpen=open;window.__slImgT=slImgT;window.__slNames=slNames;
 {const d0=$("#slistd");if(d0)d0.addEventListener("click",e=>{const t=e.target.closest("[data-acetab]");if(t&&t.dataset.acetab==="subs"&&window.__openSubs){e.stopPropagation();window.__openSubs()}})}
 /* sync hooks used by the sign-in code */
 window.__slGet=()=>JSON.parse(JSON.stringify(SL));
@@ -2196,7 +2197,7 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
   const STAGES=["Sent","Received","Grading","Shipped back"];
   function setPend(a){pend=a.slice(0,30);ls("pend",js(pend))}
   function savePend(){setPend(pend);if(syncHook)syncHook()}
-  window.__pendAdd=(name,cards)=>{if(pend.length>=12)return false;const cs=[];(cards||[]).forEach(c=>{if(cs.length<40)cs.push({n:String(c.n).slice(0,60),x:String(c.x||"").slice(0,120)})});
+  window.__pendAdd=(name,cards)=>{if(pend.length>=12)return false;const cs=[];(cards||[]).forEach(c=>{if(cs.length<40)cs.push({n:String(c.n).slice(0,60),x:String(c.x||"").slice(0,120),p:String(c.p||"").slice(0,40)})});
     const sub={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),st:0,d:new Date().toISOString().slice(0,10),cards:cs};if(/^[A-Za-z0-9-]{3,14}$/.test(String(name||"").trim()))sub.sn=String(name).trim().toUpperCase();
     pend.push(sub);savePend();return true};
   function parseAce(text){
@@ -2238,6 +2239,10 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
   const activeN=()=>pend.filter(p=>!isFin(p)).length;
   window.__subActiveN=activeN;
   window.__subInfo=()=>{const n=activeN();return n?n+" in progress":pend.length?"All complete":"Track what you have sent in"};
+  const pim=x=>{const cd=x.cd||{};let h="";
+    if(x.s&&(x.s.th||x.s.im))h=`<img alt="" src="${esc(x.s.th||x.s.im)}" loading="lazy">`;
+    else if(window.__slImgT){const code=((String(cd.x||"").match(/[A-Z0-9]{2,6}-[A-Z]{0,3}\d{2,4}/)||[""])[0]),nm=String(cd.n||"").replace(/^\d+\s*x\s+/i,"");try{h=window.__slImgT(cd.p||"",nm,code)}catch(e){h=""}}
+    return `<span class="pim">${h}</span>`};
   function renderPend(){const box=$("#acctpend");const n0=activeN();
     {const ab=$("#acctsubs small");if(ab)ab.textContent=n0?n0+" in progress":pend.length?"All complete":"Track what you have sent to ACE";const sn=$("#acesubn");if(sn)sn.textContent=window.__subInfo();document.querySelectorAll(".acen").forEach(b=>{b.hidden=!n0;b.textContent=n0})}
     if(!box)return;
@@ -2247,10 +2252,10 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
     pend.forEach(p=>{const id=esc(p.id),{m,got,allIn}=subInfoOf(p);
       if(m)m.cards.forEach(x=>{if(x.s&&!own.has(x.s.c)){own.add(x.s.c);saveOwn();paintOwn()}});
       const ttl=`ACE submission${p.sn?" #"+esc(p.sn):""}`,sub=p.d?esc(dfmt(p.d)):"";
-      const ro=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<span><b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}</span>`}</li>`).join("");
+      const ro=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${pim(x)}<div class="pit">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}`}</div></li>`).join("");
       if(p.done||allIn){
         fin.push(`<details class="pfin"><summary><span class="pft">✓ ${ttl}</span><small>${sub}${sub?" · ":""}${p.cards.length} card${p.cards.length===1?"":"s"}${got?" · "+got+" found in the gallery":""}</small></summary><ul class="plist">${ro}</ul><div class="pact">${p.done?`<button type="button" class="btn" data-preopen="${id}">Reopen to edit</button>`:""}${del("data-pdel",p.id)}</div></details>`);return}
-      const list=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<span><b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}</span>`}${del("data-prm",p.id+":"+i)}</li>`).join("");
+      const list=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${pim(x)}<div class="pit">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}`}</div>${del("data-prm",p.id+":"+i)}</li>`).join("");
       const cur=Math.min(3,Math.max(0,+p.st||0)),dd=p.ar&&p.tt?dueDate(p.ar,+p.tt):null;
       const due=dd?(()=>{const lf=Math.round((dd-new Date(new Date().toDateString()+" 12:00"))/864e5);return `<div class="pdue"><div><b>Expected back by ${esc(dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}</b><small>${lf>1?"About "+lf+" days to go.":lf===1?"Due tomorrow.":lf===0?"Due today.":"That date has passed, check your ACE account."} An estimate: weekdays only, UK bank holidays skipped.</small></div><a href="#" class="pcal" data-pcal="${id}">Add to calendar</a></div>`})():`<div class="pdue none"><small>Add the arrival date and service level below to see when it is due back.</small></div>`;
       const odd=p.sl||(p.tt&&!SLV.some(s=>s[1]===+p.tt));
@@ -2273,7 +2278,7 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
     sbd.innerHTML=`<div class="cmpbox"><h3>ACE</h3><button class="x" type="button" id="subx" aria-label="Close">&times;</button>
       <div class="acetabs" role="tablist" aria-label="ACE"><button type="button" role="tab" aria-selected="false" data-acetab="sl">Shortlist</button><button type="button" role="tab" aria-selected="true" data-acetab="subs">Submissions<b class="acen" hidden></b></button></div>
       <div id="acctpend" class="pend"></div></div>`;
-    if(!sbd.open)sbd.showModal();renderPend()}
+    if(!sbd.open)sbd.showModal();renderPend();if(window.__slNames)window.__slNames().then(()=>{if(sbd.open)renderPend()})}
   window.__openSubs=openSubs;
   {const sb=$("#subbtn");if(sb)sb.addEventListener("click",openSubs)}
   async function hashOf(uid){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(uid));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,16)}catch(e){return""}}
