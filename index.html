@@ -758,7 +758,7 @@ footer p{margin:0 0 6px;max-width:80ch}
   <button class="coffee" id="galnav" type="button">&#127918; Gallery</button>
   <div class="hlinks hmain"><button class="coffee mtile" id="listbtn" type="button" hidden><span class="mt"><i>&#128722;</i>For sale</span></button>
   <button class="coffee mtile" id="salesbtn" type="button" hidden><span class="mt"><i>&#128183;</i>Sales</span></button></div>
-  <div class="hlinks"><button class="coffee" id="leadbtn" type="button">&#128269; Send a cert</button><button class="coffee" id="reqbtn" type="button">&#128161; Request a feature</button>
+  <div class="hlinks"><button class="coffee" id="leadbtn" type="button">&#128269; Send a cert</button><button class="coffee" id="reqbtn" type="button">&#128161; Request a feature</button><button class="coffee" id="ntbtn" type="button">&#128276; Notify me</button>
   <button class="coffee" id="statsbtn" type="button" hidden>&#128202; Stats</button>
   <button class="coffee" id="setsbtn" type="button" hidden>&#128218; Sets</button>
   <span class="acewrap"><button class="coffee" id="acehub" type="button" aria-haspopup="true" aria-expanded="false">&#128230; ACE <small>&#9662;</small></button><div class="acepop" id="acepop" role="menu" hidden><button type="button" role="menuitem" data-ace="sl"><b>Shortlist</b><small>Cards you plan to send for grading</small></button><button type="button" role="menuitem" data-ace="subs"><b>Submissions</b><small id="acesubn">Track what you have sent in</small></button></div></span><button id="slbtn" type="button" style="display:none" tabindex="-1" aria-hidden="true"></button><button id="subbtn" type="button" style="display:none" tabindex="-1" aria-hidden="true"></button>
@@ -976,6 +976,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
     stats:SV('<path d="M5 20V10M12 20V4M19 20v-7"/>'),
     sl:SV('<path d="M6 4h12v16l-6-4-6 4z"/>'),
     lead:SV('<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>'),
+    nt:SV('<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>'),
     req:SV('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'),
     theme:SV('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>'),
     ig:SV('<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3.5"/><circle cx="17" cy="7" r=".6"/>'),
@@ -1055,12 +1056,12 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
     d.showModal()}
   function openMore(){const d=$("#mored");if(!d)return;
     d.innerHTML='<div class="mebox"><h2>More</h2>'+(shown("#setsbtn")?row("me","My profile","Saved, owned, alerts and account")+row("sets","Sets","Checklists for every set we hold a slab from"):"")+(shown("#statsbtn")?row("stats","Stats","Grades, sources and how the gallery is growing"):"")
-      +row("sl","ACE shortlist","Cards you are thinking of grading, by set code")+row("pend","ACE submissions","Track what you have sent in for grading")+row("lead","Send a cert","Tell the scanner about a cert we are missing")+row("req","Request a feature","Tell me what you would like added or fixed")+row("theme","Theme","Choose ACE, Duel Monsters, GX, 5D’s or Vault",THN[document.documentElement.dataset.theme]||"ACE")
+      +row("sl","ACE shortlist","Cards you are thinking of grading, by set code")+row("pend","ACE submissions","Track what you have sent in for grading")+row("lead","Send a cert","Tell the scanner about a cert we are missing")+row("req","Request a feature","Tell me what you would like added or fixed")+row("nt","Notify me","Phone alert when a card you want is listed")+row("theme","Theme","Choose ACE, Duel Monsters, GX, 5D’s or Vault",THN[document.documentElement.dataset.theme]||"ACE")
       +(href("#igbtn")?row("ig","Instagram","Highlights and new finds"):"")+(href("#coffee")?row("cof","Buy me a coffee","Helps keep the scanner running"):"")+(shown("#installbtn")?row("inst","Install app","Add the gallery to your home screen"):"")+'</div>';
     d.showModal()}
   const flt=(id)=>{closeAll();const b=$(id);if(b&&b.getAttribute("aria-pressed")!=="true")b.click();top()};
   const MA={me:()=>{closeAll();openMe()},fav:()=>flt("#favbtn"),own:()=>flt("#ownbtn"),bell:()=>{closeAll();click("#bell")},pend:()=>{closeAll();click("#subbtn")},acct:()=>{closeAll();click("#acct")},
-    sets:()=>{closeAll();click("#setsbtn")},sl:()=>{closeAll();click("#slbtn")},stats:()=>{closeAll();click("#statsbtn")},lead:()=>{closeAll();top();click("#leadbtn")},req:()=>{closeAll();click("#reqbtn")},theme:()=>{closeAll();click("#theme")},
+    sets:()=>{closeAll();click("#setsbtn")},sl:()=>{closeAll();click("#slbtn")},stats:()=>{closeAll();click("#statsbtn")},lead:()=>{closeAll();top();click("#leadbtn")},req:()=>{closeAll();click("#reqbtn")},nt:()=>{closeAll();click("#ntbtn")},theme:()=>{closeAll();click("#theme")},
     ig:()=>{const h=href("#igbtn");if(h)window.open(h,"_blank","noopener")},cof:()=>{const h=href("#coffee");if(h)window.open(h,"_blank","noopener")},inst:()=>{closeAll();click("#installbtn")}};
   (function(){const h=$("#acehub"),pp=$("#acepop");if(!h||!pp)return;
     const sh=v=>{pp.hidden=!v;h.setAttribute("aria-expanded",String(!!v))};
@@ -1101,10 +1102,11 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="acctd" aria-label="My account"></dialog>
 <dialog id="themed" aria-label="Choose a theme"></dialog>
 <dialog id="reqd" aria-label="Request a feature"></dialog>
+<dialog id="ntd" aria-label="Notify me"></dialog>
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=2705dd33d4"></script>
+<script src="data.js?v=321152fa3b"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2813,6 +2815,33 @@ var who=(n.value||"").replace(/[^A-Za-z0-9 _.@\-]/g,"").trim().slice(0,24);try{l
 var btn=d.querySelector("button[type=submit]");btn.disabled=true;m.textContent="Sending...";
 fetch("https://ntfy.sh/"+T,{method:"POST",body:JSON.stringify({t:v.slice(0,600),n:who,u:window.__uh||""})}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("reqd",JSON.stringify({d:td,n:k+1}))}catch(x){}
 d.querySelector("form").innerHTML='<p style="margin:12px 0"><b>Thanks, that has been sent.</b> I read every one.</p>'}).catch(function(){btn.disabled=false;m.textContent="Could not send, please try again later."})})})();
+</script>
+<script>
+(function(){var b=document.getElementById("ntbtn"),d=document.getElementById("ntd");if(!b||!d)return;var T="ygo-slab-watch-d6b43eb4f3";
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(x){}return null}
+function rnd(n){var a=new Uint8Array(n/2),s="";(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.random()*256});for(var i=0;i<a.length;i++)s+=("0"+a[i].toString(16)).slice(-2);return s}
+function topic(){var t=ls("ntt");if(!/^ygo-w-[0-9a-f]{16}$/.test(t||"")){t="ygo-w-"+rnd(16);ls("ntt",t)}return t}
+function list(){try{var a=JSON.parse(ls("ntw")||"[]");return Array.isArray(a)?a:[]}catch(x){return[]}}
+function post(o){return fetch("https://ntfy.sh/"+T,{method:"POST",body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0})}
+var IS='width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--foil);font:inherit';
+function draw(msg){var w=list(),t=topic();
+d.innerHTML='<div class="cmpbox stat"><h3>Notify me</h3><button class="x" type="button" id="ntx" aria-label="Close">&times;</button>'
++'<p class="note" style="margin-top:0">Get a phone alert when a card you want is listed for sale on eBay, Vinted or Whatnot. Alerts come through the free <b>ntfy</b> app. No account or email needed.</p>'
++'<ol class="note" style="margin:0 0 10px;padding-left:18px"><li>Install the <b>ntfy</b> app and tap + to subscribe to this private topic: <b id="ntt" style="user-select:all;word-break:break-all">'+t+'</b> <a href="https://ntfy.sh/'+t+'" target="_blank" rel="noopener">open in ntfy</a></li><li>Add what you want to watch below.</li></ol>'
++'<form id="ntf" autocomplete="off"><input id="ntq" maxlength="60" placeholder="Card name or set code, e.g. Blue-Eyes White Dragon or RA05-EN085" aria-label="Card to watch" style="'+IS+'"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><input id="ntm" inputmode="decimal" maxlength="7" placeholder="Max price &pound; (optional)" aria-label="Maximum price in pounds" style="'+IS+';flex:1 1 150px;width:auto"><select id="ntg" aria-label="Minimum grade" style="'+IS+';flex:1 1 120px;width:auto"><option value="0">Any ACE grade</option><option value="8">ACE 8 or better</option><option value="9">ACE 9 or better</option><option value="10">ACE 10 only</option></select></div>'
++'<div style="display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><button class="btn gold" type="submit">Watch this</button><span id="ntmsg" role="status" style="font-size:12px;color:var(--mist)">'+esc(msg||"")+'</span></div></form>'
++(w.length?'<h4 style="margin:14px 0 6px">Your watches</h4>'+w.map(function(x){return'<div style="display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)"><span>'+esc(x.q)+'<span class="note"> '+(x.mx?"up to &pound;"+esc(x.mx):"any price")+(x.g?", ACE "+esc(x.g)+(x.g==10?"":"+"):"")+'</span></span><button class="btn" type="button" data-del="'+esc(x.id)+'">Remove</button></div>'}).join(""):"")
++'<p class="note" style="margin-top:12px">Your topic is the only thing that links alerts to you, so keep it private. Anyone who knows it can read your alerts. Watches end after 90 days. Alerts can arrive up to about 20 minutes after a listing is found. Auction prices are the last bid we saw.</p></div>';
+if(!d.open)d.showModal();var q=document.getElementById("ntq");if(q&&!msg)setTimeout(function(){try{q.focus()}catch(x){}},50)}
+b.addEventListener("click",function(){draw("")});
+d.addEventListener("click",function(e){if(e.target===d||e.target.id==="ntx"){d.close();return}var id=e.target.getAttribute&&e.target.getAttribute("data-del");if(id){var t=topic();post({a:"del",id:id,tp:t}).catch(function(){});ls("ntw",JSON.stringify(list().filter(function(x){return x.id!==id})));draw("Removed.")}});
+d.addEventListener("submit",function(e){e.preventDefault();var m=document.getElementById("ntmsg"),q=(document.getElementById("ntq").value||"").replace(/\s+/g," ").trim().slice(0,60),mx=parseFloat((document.getElementById("ntm").value||"").replace(/[^0-9.]/g,""))||0,g=+document.getElementById("ntg").value||0;
+if(q.length<3){m.textContent="Type a card name or set code.";return}
+var w=list();if(w.length>=5){m.textContent="That is the limit of 5 watches. Remove one first.";return}
+var id=rnd(8),t=topic();mx=Math.min(Math.round(mx*100)/100,100000);
+var btn=d.querySelector("button[type=submit]");btn.disabled=true;m.textContent="Saving...";
+post({a:"add",id:id,tp:t,q:q,mx:mx,g:g}).then(function(){w.push({id:id,q:q,mx:mx,g:g});ls("ntw",JSON.stringify(w));draw("Saved. You will get a confirmation in ntfy within about 5 minutes if you have subscribed.")}).catch(function(){btn.disabled=false;m.textContent="Could not save, please try again later."})})})();
 </script>
 </body>
 </html>
