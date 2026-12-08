@@ -1104,7 +1104,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=9611bb7f56"></script>
+<script src="data.js?v=2705dd33d4"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1256,7 +1256,7 @@ let notes={};try{notes=JSON.parse(localStorage.getItem("notes")||"{}")||{}}catch
 function saveOwn(){try{localStorage.setItem("own",JSON.stringify([...own]))}catch(e){}if(syncHook)syncHook()}
 function saveNotes(){try{localStorage.setItem("notes",JSON.stringify(notes))}catch(e){}if(syncHook)syncHook()}
 const cmp=new Set();const BYC=new Map(DATA.map(i=>[i.c,i]));
-const trendTag=t=>`<span class="trd ${t[0]>0?"up":"dn"}" title="Raw price ${t[0]>0?"up":"down"} ${Math.abs(t[0])}% (same price source only)">${t[0]>0?"\u25B2":"\u25BC"}${Math.abs(t[0])}%</span>`;
+const trendTag=t=>`<span class="trd ${t[0]>0?"up":"dn"}" title="Raw price ${t[0]>0?"up":"down"} ${Math.abs(t[0])}% ${t[2]?"(eBay UK sales in the last 30 days compared with the 60 days before)":"(same price source only)"}">${t[0]>0?"\u25B2":"\u25BC"}${Math.abs(t[0])}%</span>`;
 function cardHTML(i,idx){
   const on=cmp.has(i.c);
   return `<div class="cw"><button type="button" class="card"${(gnum(i)===10&&i.p>=250)?' data-top="1"':""}${(i.pop===1&&i.ts>0)?' data-pop="1"':""} data-i="${idx}" aria-label="${esc(i.n)}, ACE ${esc(i.g)}">
