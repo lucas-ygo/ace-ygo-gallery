@@ -745,6 +745,26 @@ footer p{margin:0 0 6px;max-width:80ch}
   .slt details{border-top:1px solid var(--line);margin-top:4px;padding:4px 0 0}.slt summary{font-size:12px;color:var(--gold)}
   .slt .slc{display:grid;gap:6px;margin:6px 0}.slt .slc select{width:100%;flex:none}
   .slbt{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}.slbt .btn{flex:1 1 auto}.slbt select,.slbt input{flex:1 1 120px;min-width:0;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--foil);font:inherit}
+
+  .cmwrap{display:none}
+@media (min-width:861px){
+  .cmwrap{display:inline-block;position:relative;order:5}
+  header.top #leadbtn,header.top #reqbtn{display:none!important}
+  #ntbtn{order:5}
+  .cmwrap .coffee small{font-size:.8em;opacity:.8}
+  .strip .lede{display:none}
+  .strip .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-top:10px;padding-bottom:10px}
+  .strip .wipnote{flex:1 1 100%;margin:0;padding:5px 10px;font-size:12.5px}
+  .strip .hstats{margin:0;flex:0 0 auto}.strip .hstats b{font-size:26px}
+  .strip .scan{margin:0;flex:1 1 380px;max-width:none;max-height:2.95em;overflow:hidden;font-size:12.5px}
+  .strip .pbar{margin:0}
+}
+.card .case img:not(.ld){opacity:0}.card .case img{transition:opacity .25s ease;animation:ldfb 0s 3s forwards}
+@keyframes ldfb{to{opacity:1}}
+.card .case:has(img:not(.ld)){background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.07) 50%,transparent 70%);background-size:300% 100%;animation:shim 1.4s linear infinite}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+@media (prefers-reduced-motion:reduce){.card .case:has(img:not(.ld)){animation:none}}
+.chip.q i{margin-left:6px}
 </style>
 <script>window.__busy=function(b,t){if(document.documentElement.dataset.theme==="5d"){b.innerHTML='<span class="tuning" aria-hidden="true"></span>Tuning\u2026'}else{b.textContent=t}};try{var t=localStorage.getItem("theme");if(t==="light"){t="5d";try{localStorage.setItem("theme","5d")}catch(e){}}document.documentElement.dataset.theme=t==="duel"||t==="5d"||t==="gx"||t==="vault"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script data-goatcounter="https://lucas-ygo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -759,6 +779,7 @@ footer p{margin:0 0 6px;max-width:80ch}
   <div class="hlinks hmain"><button class="coffee mtile" id="listbtn" type="button" hidden><span class="mt"><i>&#128722;</i>For sale</span></button>
   <button class="coffee mtile" id="salesbtn" type="button" hidden><span class="mt"><i>&#128183;</i>Sales</span></button></div>
   <div class="hlinks"><button class="coffee" id="leadbtn" type="button">&#128269; Send a cert</button><button class="coffee" id="reqbtn" type="button">&#128161; Request a feature</button><button class="coffee" id="ntbtn" type="button">&#128276; Notify me</button>
+  <span class="cmwrap"><button class="coffee" id="cmhub" type="button" aria-haspopup="true" aria-expanded="false">&#128172; Help out <small>&#9662;</small></button><div class="acepop" id="cmpop" role="menu" hidden><button type="button" role="menuitem" data-cm="#leadbtn"><b>Send a cert</b><small>Tell the scanner about a cert we are missing</small></button><button type="button" role="menuitem" data-cm="#reqbtn"><b>Request a feature</b><small>Tell me what you would like added or fixed</small></button></div></span>
   <button class="coffee" id="statsbtn" type="button" hidden>&#128202; Stats</button>
   <button class="coffee" id="setsbtn" type="button" hidden>&#128218; Sets</button>
   <span class="acewrap"><button class="coffee" id="acehub" type="button" aria-haspopup="true" aria-expanded="false">&#128230; ACE <small>&#9662;</small></button><div class="acepop" id="acepop" role="menu" hidden><button type="button" role="menuitem" data-ace="sl"><b>Shortlist</b><small>Cards you plan to send for grading</small></button><button type="button" role="menuitem" data-ace="subs"><b>Submissions</b><small id="acesubn">Track what you have sent in</small></button></div></span><button id="slbtn" type="button" style="display:none" tabindex="-1" aria-hidden="true"></button><button id="subbtn" type="button" style="display:none" tabindex="-1" aria-hidden="true"></button>
@@ -1069,6 +1090,12 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
     pp.addEventListener("click",e=>{const b=e.target.closest("button[data-ace]");if(!b)return;e.stopPropagation();sh(false);closeAll();click(b.dataset.ace==="sl"?"#slbtn":"#subbtn")});
     document.addEventListener("click",e=>{if(!pp.hidden&&!e.target.closest(".acewrap"))sh(false)});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pp.hidden){sh(false);h.focus()}})})();
+  (function(){const h=$("#cmhub"),pp=$("#cmpop");if(!h||!pp)return;
+    const sh=v=>{pp.hidden=!v;h.setAttribute("aria-expanded",String(!!v))};
+    h.addEventListener("click",e=>{e.stopPropagation();sh(pp.hidden)});
+    pp.addEventListener("click",e=>{const b=e.target.closest("button[data-cm]");if(!b)return;e.stopPropagation();sh(false);closeAll();click(b.dataset.cm)});
+    document.addEventListener("click",e=>{if(!pp.hidden&&!e.target.closest(".cmwrap"))sh(false)});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!pp.hidden){sh(false);h.focus()}})})();
   let NB=null;const mktClose=()=>document.querySelectorAll(".mktsheet").forEach(e=>e.remove());
   function mkt(nb,kind){const had=document.querySelector(".mktsheet");mktClose();if(had)return;
     const host=nb&&nb.closest(".appnav")&&nb.closest(".appnav").parentElement;if(!host)return;
@@ -1106,7 +1133,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=321152fa3b"></script>
+<script src="data.js?v=6807323c98"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1231,11 +1258,17 @@ function presetOn(p){
   for(const g of GROUPS){const want=p.set[g.k]||[];if(st[g.k].size!==want.length||!want.every(v=>st[g.k].has(v)))return false}
   return !st.s&&!st.q;
 }
+const _pn={};
+function presetN(p,k){if(_pn[k]!=null)return _pn[k];let n=0;
+  for(const i of DATA){let ok=true;for(const g of GROUPS){const want=p.set[g.k];if(!want||!want.length)continue;const vals=g.get(i);
+    if(g.not){if(vals.some(v=>want.includes(v))){ok=false;break}}else if(g.all){if(!want.every(v=>vals.includes(v))){ok=false;break}}else if(!vals.some(v=>want.includes(v))){ok=false;break}}
+    if(ok)n++}
+  return _pn[k]=n}
 function renderGroups(){
   const host=$("#groups");const frag=[];
   host.querySelectorAll("details[data-k]").forEach(d=>{d.open?openG.add(d.dataset.k):openG.delete(d.dataset.k)});
   frag.push(`<div class="quick"><h2>Quick picks</h2><div class="chips">`+PRESETS.map((p,k)=>p.when&&!p.when()?"":
-    `<button type="button" class="chip q" data-p="${k}" aria-pressed="${presetOn(p)}">${esc(p.n)}</button>`).join("")+`</div></div>`);
+    `<button type="button" class="chip q" data-p="${k}" aria-pressed="${presetOn(p)}">${esc(p.n)}<i>${fmt(presetN(p,k))}</i></button>`).join("")+`</div></div>`);
   for(const g of GROUPS){
     const keys=allOptions[g.k];if(!keys||keys.length<2&&!st[g.k].size)continue;
     const fc=facetCounts(g.k),n=st[g.k].size;
@@ -1381,6 +1414,7 @@ function openLB(idx,item){
       <div class="acts"><a class="btn gold" href="${esc(i.u)}" target="_blank" rel="noopener">Open cert on ACE</a>
         <button class="btn" type="button" id="lbfav" data-c="${i.c}">${fav.has(i.c)?"\u2665 Saved":"\u2661 Save"}</button>
         <button class="btn" type="button" id="lbown" data-c="${i.c}">${own.has(i.c)?"\u2714 Owned":"\u2610 I own this"}</button>
+        <button class="btn" type="button" id="lbnt" data-q="${esc(i.n)}" data-g="${esc(i.g)}">\uD83D\uDD14 Notify me</button>
         <button class="btn" type="button" id="lbcopy">Copy link</button>
         ${SETN[spx(skn(i))]?`<button class="btn" type="button" id="lbset" data-p="${esc(spx(skn(i)))}">Set checklist</button>`:""}
         <button class="btn" type="button" id="lbshare">Share image</button>
@@ -1921,7 +1955,7 @@ async function openSet(p){
     const f=e.target.closest(".scflt button");if(f){mode=f.dataset.m;sd.querySelectorAll(".scflt button").forEach(b=>b.setAttribute("aria-pressed",String(b===f)));draw();return}
     const m=e.target.closest(".sci:not(.got)");if(m){const cc=j.c.find(x=>x[0]===m.dataset.no);if(cc)cardPop(sd,j,cc);return}
     const c=e.target.closest(".sci.got");if(c){const n=+c.dataset.c,k=view.findIndex(x=>x.c===n);openLB(k,k<0?BYC.get(n):undefined)}}}
-dlg.addEventListener("click",e=>{const b=e.target.closest("#lbset");if(b){dlg.close();openSet(b.dataset.p)}});
+dlg.addEventListener("click",e=>{const b=e.target.closest("#lbset");if(b){dlg.close();openSet(b.dataset.p)}const n=e.target.closest("#lbnt");if(n&&window.__ntOpen){dlg.close();window.__ntOpen(n.dataset.q,n.dataset.g)}});
 
 
 /* ---------- send to ACE shortlist (saved on this device; synced when signed in) ---------- */
@@ -2835,6 +2869,7 @@ d.innerHTML='<div class="cmpbox stat"><h3>Notify me</h3><button class="x" type="
 +'<p class="note" style="margin-top:12px">Your topic is the only thing that links alerts to you, so keep it private. Anyone who knows it can read your alerts. Watches end after 90 days. Alerts can arrive up to about 20 minutes after a listing is found. Auction prices are the last bid we saw.</p></div>';
 if(!d.open)d.showModal();var q=document.getElementById("ntq");if(q&&!msg)setTimeout(function(){try{q.focus()}catch(x){}},50)}
 b.addEventListener("click",function(){draw("")});
+window.__ntOpen=function(q,g){draw("");var qi=document.getElementById("ntq"),gs=document.getElementById("ntg");if(qi)qi.value=String(q||"").slice(0,60);var n=parseFloat(g)||0;if(gs)gs.value=n>=10?"10":n>=9?"9":n>=8?"8":"0"};
 d.addEventListener("click",function(e){if(e.target===d||e.target.id==="ntx"){d.close();return}var id=e.target.getAttribute&&e.target.getAttribute("data-del");if(id){var t=topic();post({a:"del",id:id,tp:t}).catch(function(){});ls("ntw",JSON.stringify(list().filter(function(x){return x.id!==id})));draw("Removed.")}});
 d.addEventListener("submit",function(e){e.preventDefault();var m=document.getElementById("ntmsg"),q=(document.getElementById("ntq").value||"").replace(/\s+/g," ").trim().slice(0,60),mx=parseFloat((document.getElementById("ntm").value||"").replace(/[^0-9.]/g,""))||0,g=+document.getElementById("ntg").value||0;
 if(q.length<3){m.textContent="Type a card name or set code.";return}
@@ -2843,5 +2878,6 @@ var id=rnd(8),t=topic();mx=Math.min(Math.round(mx*100)/100,100000);
 var btn=d.querySelector("button[type=submit]");btn.disabled=true;m.textContent="Saving...";
 post({a:"add",id:id,tp:t,q:q,mx:mx,g:g}).then(function(){w.push({id:id,q:q,mx:mx,g:g});ls("ntw",JSON.stringify(w));draw("Saved. You will get a confirmation in ntfy within about 5 minutes if you have subscribed.")}).catch(function(){btn.disabled=false;m.textContent="Could not save, please try again later."})})})();
 </script>
+<script>(function(){var g=document.getElementById("grid");if(!g)return;function ok(e){var t=e.target;if(t&&t.tagName==="IMG")t.classList.add("ld")}g.addEventListener("load",ok,true);g.addEventListener("error",ok,true)})();</script>
 </body>
 </html>
