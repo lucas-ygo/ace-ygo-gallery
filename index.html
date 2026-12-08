@@ -1133,7 +1133,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=6807323c98"></script>
+<script src="data.js?v=43e30ffa63"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2583,6 +2583,8 @@ paintFav();
   const band={"1":[0,25],"2":[25,100],"3":[100,500],"4":[500,1e9],"5":[0,100]};
   /* upd410: one-click presets that set the sort and filters together */
   const PRE=[{k:"c10",l:"Cheap 10s",s:{fg:"10",fp:"5",sort:"plow"}},{k:"end",l:"Auctions ending soon",s:{ft:"a",sort:"end"}},{k:"deal",l:"Deals",s:{fd:true}},{k:"retro",l:"Retro only",s:{fe:ERAS[0]}},{k:"u25",l:"Under \u00a325",s:{fp:"1",sort:"plow"}},{k:"big",l:"Big ticket",s:{fp:"4",sort:"phigh"}}];
+  /* Era of the PRINT (set release year), so a modern reprint of an old card is not "retro"; falls back to the card era if the year is unknown */
+  const eraOfPrint=i=>{const y=parseInt(i.y,10);if(!y)return i.e||"";const E=[2004,2007,2010,2013,2016,2019,2021,2024];for(let k=0;k<E.length;k++)if(y<=E[k])return ERAS[k];return ERAS[8]};
   const BASE={fg:"",fp:"",fs:"",ft:"",fh:false,fd:false,ff:false,fe:"",sort:"new"};
   const curSt=()=>({fg,fp,fs,ft,fh,fd,ff,fe,sort});
   const presetOn=p=>{const e=Object.assign({},BASE,p.s),c=curSt();return Object.keys(e).every(k=>e[k]===c[k])};
@@ -2594,7 +2596,7 @@ paintFav();
     if(g.h.length){const rc=g.h.slice(-3),ref=rc.reduce((a,b)=>a+b.p,0)/rc.length,d=1-g.p/ref;if(d>=.15)return{p:Math.round(d*100),w:"under recent sales"}}
     else if(it&&it.p>=5&&!it.pm&&g.p<it.p*.9)return{p:Math.round((1-g.p/it.p)*100),w:"under the raw card price"};return null};
   for(const g of L)g.dl=dealOf(g);
-  const rows=()=>{let r=L.filter(x=>(!q||(x.s2||"").includes(q)||x.l.some(y=>(y.t||"").toLowerCase().includes(q)))&&(!fg||(fg==="lo"?(parseFloat(x.g)||0)<9:String(parseFloat(x.g))===fg))&&(!fp||(x.p>=band[fp][0]&&x.p<band[fp][1]))&&(!fs||x.l.some(y=>fs==="v"?y.v:fs==="w"?y.w:!(y.v||y.w)))&&(!ft||x.l.some(y=>ft==="a"?kind(y)==="auc":(kind(y)!=="auc"||y.bn)))&&(!fh||x.h.length)&&(!fd||x.dl)&&(!ff||fav.has(x.c))&&(!fe||(BYC.get(x.c)||{}).e===fe));
+  const rows=()=>{let r=L.filter(x=>(!q||(x.s2||"").includes(q)||x.l.some(y=>(y.t||"").toLowerCase().includes(q)))&&(!fg||(fg==="lo"?(parseFloat(x.g)||0)<9:String(parseFloat(x.g))===fg))&&(!fp||(x.p>=band[fp][0]&&x.p<band[fp][1]))&&(!fs||x.l.some(y=>fs==="v"?y.v:fs==="w"?y.w:!(y.v||y.w)))&&(!ft||x.l.some(y=>ft==="a"?kind(y)==="auc":(kind(y)!=="auc"||y.bn)))&&(!fh||x.h.length)&&(!fd||x.dl)&&(!ff||fav.has(x.c))&&(!fe||eraOfPrint(BYC.get(x.c)||{})===fe));
     const gnum=x=>parseFloat(x.g)||0;
     const endk=x=>{const n=Date.now()/1000;let m=Infinity;for(const y of x.l)if(kind(y)==="auc"&&y.e&&y.e>n&&y.e<m)m=y.e;return m};
     r=r.slice().sort(sort==="end"?(a,b)=>{const x=endk(a),y=endk(b);return x===y?(b.f||0)-(a.f||0):x-y}:sort==="plow"?(a,b)=>a.p-b.p:sort==="phigh"?(a,b)=>b.p-a.p:sort==="grade"?(a,b)=>gnum(b)-gnum(a)||a.p-b.p:(a,b)=>(b.f||0)-(a.f||0));const cr=x=>x.l.some(y=>y.cr)?1:0;r=r.sort((a,b)=>cr(b)-cr(a));return r};
