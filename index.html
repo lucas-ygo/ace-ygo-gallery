@@ -1133,7 +1133,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=038d233a93"></script>
+<script src="data.js?v=c38ec2b79e"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1208,6 +1208,8 @@ const openG=new Set(GROUPS.filter(g=>g.open).map(g=>g.k));
 let view=[],shown=0;const STEP=60;
 
 function gnum(i){const n=parseFloat(i.g);return isNaN(n)?-1:n}
+/* upd418: rarity rank for choosing which slab a set checklist shows (rarer finish first, then higher grade) */
+function rrank(i){const v=String(i.v||"").toLowerCase();return /starlight|ghost/.test(v)?100:/quarter|25th/.test(v)?95:/prismatic/.test(v)?90:/ultimate|collector/.test(v)?85:/secret/.test(v)?70:/ultra/.test(v)?50:/super/.test(v)?30:/rare/.test(v)?10:0}
 function matches(i,skip){
   if(st.fav&&!fav.has(i.c))return false;
   if(st.own&&!own.has(i.c))return false;
@@ -1934,7 +1936,7 @@ async function openSet(p){
   sd.innerHTML=`<div class="cmpbox"><h3>Set checklist</h3><button class="x" type="button" id="setx" aria-label="Close">&times;</button><p class="note">Loading...</p></div>`;
   if(!sd.open)sd.showModal();
   let j;try{j=await loadSet(p)}catch(e){sd.querySelector(".note").textContent="Sorry, that set list isn't available.";return}
-  const have=new Map();for(const i of DATA){if(spx(skn(i))!==p)continue;const k=skn(i),o=have.get(k);if(!o||gnum(i)>gnum(o))have.set(k,i)}
+  const have=new Map();for(const i of DATA){if(spx(skn(i))!==p)continue;const k=skn(i),o=have.get(k);if(!o||rrank(i)>rrank(o)||(rrank(i)===rrank(o)&&gnum(i)>gnum(o)))have.set(k,i)}
   const total=j.c.length,got=j.c.filter(c=>have.has(c[0])).length;let mode="all";
   const draw=()=>{
     const list=j.c.filter(c=>mode==="all"||(mode==="got")===have.has(c[0]));
