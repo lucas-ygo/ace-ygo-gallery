@@ -711,6 +711,7 @@ footer p{margin:0 0 6px;max-width:80ch}
   #subd .pstage .past,#subd .pstage .cur{color:var(--foil)}
   #subd .pdue{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px;padding:12px 14px;border:1px solid rgba(217,173,91,.5);border-radius:14px;background:rgba(217,173,91,.08);color:var(--gold);font-size:14px}
   #subd .pdue b{display:block}#subd .pdue small{display:block;margin-top:3px;color:var(--mist);font-weight:400;font-size:12px;opacity:1}#subd .pdue.none{border-style:dashed;border-color:var(--line);background:none}
+  #subd .sdbar{margin:0 0 6px}#subd .sdbar .tr{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}#subd .sdbar i{display:block;height:100%;min-width:4px;border-radius:99px;background:linear-gradient(90deg,var(--gold),#f0cd86)}#subd .sdbar small{display:flex;justify-content:space-between;gap:10px;margin-top:5px;color:var(--mist);font-size:12px}
   #subd .pdue .pcal{flex:none;color:var(--gold);font-weight:700;white-space:nowrap}
   #subd .pdt{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}#subd .pdt label{font-size:12px;color:var(--mist);opacity:1}
   #subd .pdt input,#subd .pdt select{width:100%;margin-top:4px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--abyss);color:var(--foil);font:inherit;font-size:14px;color-scheme:dark}
@@ -1133,7 +1134,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=8dc015d777"></script>
+<script src="data.js?v=cede346a38"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2310,6 +2311,7 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
   const SLV=[["Luxury",2],["Ultra",5],["Premier",10],["Standard",15],["Basic",30],["Value",60,1],["Core",75,1]];
   const UKH=new Set(["2026-01-01","2026-04-03","2026-04-06","2026-05-04","2026-05-25","2026-08-31","2026-12-25","2026-12-28","2027-01-01","2027-03-26","2027-03-29","2027-05-03","2027-05-31","2027-08-30","2027-12-27","2027-12-28"]);
   const isoD=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  function bizDone(ar){const d=new Date(ar+"T12:00:00"),t=new Date(new Date().toDateString()+" 12:00");if(isNaN(d))return 0;let k=0;while(d<t){d.setDate(d.getDate()+1);const w=d.getDay();if(d<=t&&w!==0&&w!==6&&!UKH.has(isoD(d)))k++}return k}   // upd420: business days since arrival (ACE counts 3/30 for 3 working days after the arrival date)
   function dueDate(ar,n){const d=new Date(ar+"T12:00:00");if(isNaN(d)||!(n>0))return null;let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6&&!UKH.has(isoD(d)))k++}return d}
   function parseDates(text){const t=String(text||""),o={};let m=t.match(/arrival[^0-9]{0,24}(\d{1,2})\s*[\/.\-]\s*(\d{1,2})\s*[\/.\-]\s*(20\d\d)/i);
     if(m&&+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31)o.ar=m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");
@@ -2351,7 +2353,7 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
         fin.push(`<details class="pfin"><summary><span class="pft">✓ ${ttl}</span><small>${sub}${sub?" · ":""}${p.cards.length} card${p.cards.length===1?"":"s"}${got?" · "+got+" found in the gallery":""}</small></summary><ul class="plist">${ro}</ul><div class="pact">${p.done?`<button type="button" class="btn" data-preopen="${id}">Reopen to edit</button>`:""}${del("data-pdel",p.id)}</div></details>`);return}
       const list=(m?m.cards:p.cards.map(cd=>({cd}))).map((x,i)=>`<li class="${x.s?"got":""}">${pim(x,p.id,i)}<div class="pit">${x.s?`<span class="subnb"><button type="button" data-c="${x.s.c}">✓ ${esc(x.s.n)} (${x.s.c})</button></span> <small>ACE ${esc(x.s.g)}</small>`:`<b>${esc(x.cd.n)}</b>${x.cd.x?`<small class="pdet">${esc(x.cd.x)}</small>`:""}`}</div>${del("data-prm",p.id+":"+i)}</li>`).join("");
       const cur=Math.min(3,Math.max(0,+p.st||0)),dd=p.ar&&p.tt?dueDate(p.ar,+p.tt):null;
-      const due=dd?(()=>{const lf=Math.round((dd-new Date(new Date().toDateString()+" 12:00"))/864e5);return `<div class="pdue"><div><b>Expected back by ${esc(dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}</b><small>${lf>1?"About "+lf+" days to go.":lf===1?"Due tomorrow.":lf===0?"Due today.":"That date has passed, check your ACE account."} An estimate: weekdays only, UK bank holidays skipped.</small></div><a href="#" class="pcal" data-pcal="${id}">Add to calendar</a></div>`})():`<div class="pdue none"><small>Add the arrival date and service level below to see when it is due back.</small></div>`;
+      const due=dd?(()=>{const tt=+p.tt,bd=Math.min(tt,bizDone(p.ar)),bar=`<div class="sdbar" role="progressbar" aria-valuemin="0" aria-valuemax="${tt}" aria-valuenow="${bd}" aria-label="Business days since arrival"><div class="tr"><i style="width:${Math.round(bd/tt*100)}%"></i></div><small><span>Day ${bd} of ${tt} business days</span><span>${bd>=tt?"Due":tt-bd+" to go"}</span></small></div>`;const lf=Math.round((dd-new Date(new Date().toDateString()+" 12:00"))/864e5);return `<div class="pdue"><div><b>Expected back by ${esc(dd.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}))}</b><small>${lf>1?"About "+lf+" days to go.":lf===1?"Due tomorrow.":lf===0?"Due today.":"That date has passed, check your ACE account."} An estimate: weekdays only, UK bank holidays skipped.</small></div><a href="#" class="pcal" data-pcal="${id}">Add to calendar</a></div>${bar}`})():`<div class="pdue none"><small>Add the arrival date and service level below to see when it is due back.</small></div>`;
       const odd=p.sl||(p.tt&&!SLV.some(s=>s[1]===+p.tt));
       act.push(`<div class="pcard"><div class="phead"><div class="ptt"><b>${ttl}</b><small>${sub||"No date"}${p.cards.length?" · "+p.cards.length+" card"+(p.cards.length===1?"":"s"):""}</small></div><span class="ppill s${cur}">${STAGES[cur]}</span>${del("data-pdel",p.id)}</div>
         <div class="pstage" role="group" aria-label="Stage at ACE">${STAGES.map((s,k)=>`<button type="button" data-pst="${id}" data-v="${k}" class="${k<cur?"past":""}${k===cur?" cur":""}"${k===cur?' aria-current="step"':""}><i>${k<cur?"✓":k+1}</i><span>${s}</span></button>`).join("")}</div>
