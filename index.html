@@ -427,6 +427,8 @@ dt{color:var(--mist)} dd{margin:0;overflow-wrap:anywhere}
 .orow{display:flex;gap:8px;flex-wrap:wrap}
 .oth{position:relative;width:88px;padding:4px 4px 5px;border-radius:10px;border:1px solid var(--line);background:var(--raise);text-align:center}
 .oth:hover{border-color:var(--gold-dim)}
+.oth.here{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.subm{margin-top:14px}.subm .btn{margin-top:4px}
 .oth img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
 .oth b{display:block;font:800 16px/1 var(--display);color:var(--gold);margin-top:3px;white-space:nowrap}
 .oth small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;font-size:10.5px;line-height:1.25;margin-top:3px;color:var(--mist);overflow:hidden;text-overflow:ellipsis;word-break:break-word}
@@ -1134,7 +1136,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=af013f1275"></script>
+<script src="data.js?v=3b8ce477e7"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1294,6 +1296,8 @@ let notes={};try{notes=JSON.parse(localStorage.getItem("notes")||"{}")||{}}catch
 function saveOwn(){try{localStorage.setItem("own",JSON.stringify([...own]))}catch(e){}if(syncHook)syncHook()}
 function saveNotes(){try{localStorage.setItem("notes",JSON.stringify(notes))}catch(e){}if(syncHook)syncHook()}
 const cmp=new Set();const BYC=new Map(DATA.map(i=>[i.c,i]));
+/* likely submissions: ACE numbers a customer's batch one after another, so slabs whose certs run on (gaps of up to 3, for other-game cards in between) are grouped */
+const SUBG=new Map();(function(){const a=DATA.slice().sort((x,y)=>x.c-y.c);let g=[];const fl=()=>{if(g.length>1)g.forEach(i=>SUBG.set(i.c,g));g=[]};a.forEach(i=>{if(g.length&&i.c-g[g.length-1].c>3)fl();g.push(i)});fl()})();
 const trendTag=t=>`<span class="trd ${t[0]>0?"up":"dn"}" title="Raw price ${t[0]>0?"up":"down"} ${Math.abs(t[0])}% ${t[2]?"(eBay UK sales in the last 30 days compared with the 60 days before)":"(same price source only)"}">${t[0]>0?"\u25B2":"\u25BC"}${Math.abs(t[0])}%</span>`;
 function cardHTML(i,idx){
   const on=cmp.has(i.c);
@@ -1408,6 +1412,10 @@ function openLB(idx,item){
       ${(i.ts!=null&&i.ts>0)?`<dl><dt>Graded ACE ${esc(i.g)}</dt><dd>${i.pop==null?"Unknown":fmt(i.pop)}</dd><dt>Graded higher</dt><dd>${i.ph==null?"Unknown":fmt(i.ph)}</dd>
       <dt>Submitted in total</dt><dd>${fmt(i.ts)}</dd>${i.gr?`<dt>Gem rate</dt><dd>${esc(i.gr)}</dd>`:""}</dl>
       <p class="note">Population counts are the latest we have for this card, from when this or another slab of it was last collected, so they may have grown since.</p>`:""}
+      ${(()=>{const g=SUBG.get(i.c);if(!g)return"";const sh=g.slice(0,30);
+        return `<div class="others subm"><h4>Likely same submission \u00b7 ${g.length} slabs</h4><div class="orow">${sh.map(o=>`<button type="button" class="oth${o.c===i.c?" here":""}" data-c="${o.c}" title="${esc(o.n)} \u00b7 ${esc(o.v)} \u00b7 ACE ${esc(o.g)} \u00b7 cert ${esc(o.c)}"><img src="${esc(o.th)}" alt=""><b>${esc(o.g)}</b><small>${esc(o.n)}</small></button>`).join("")}</div>
+        <p class="note">Certs ${g[0].c} to ${g[g.length-1].c}. ACE numbers a customer's cards one after another, so these were very likely graded together, but ACE doesn't publish a submission number, so this is a good guess, not a fact.${g.length>30?" Showing the first 30.":""}</p>
+        <button type="button" class="btn" data-subf="${i.c}">See all ${g.length} in the gallery</button></div>`})()}
       ${others.length?`<div class="others"><h4>Other slabs of this card</h4><div class="orow">${others.map(o=>`<button type="button" class="oth" data-c="${o.c}" title="${esc(o.v)} \u00b7 ACE ${esc(o.g)} \u00b7 cert ${esc(o.c)}"><img src="${esc(o.th)}" alt=""><b>${esc(o.g)}</b><small>${esc(o.v)}</small></button>`).join("")}</div></div>`:""}
       ${i.eb?`<div class="sale"><h4>${i.eb.every(x=>x.a)?"This slab is in a live auction":i.eb.some(x=>x.lot)?"This slab is in a "+Math.max(...i.eb.map(x=>x.lot))+"-slab listing":"This slab is for sale"}</h4>${i.eb.slice(0,3).map(x=>`<a class="btn gold" href="${esc(x.u)}" target="_blank" rel="noopener sponsored">${x.a&&x.st?"Whatnot auction \u00b7 "+esc(money(x.p))+" when last checked \u00b7 Bid on Whatnot":x.a?"Auction \u00b7 current bid "+esc(money(x.p))+" \u00b7 "+(x.b?x.b+" bid"+(x.b>1?"s":""):"no bids")+(x.e?" \u00b7 <span class=\"lt\" data-e=\""+(+x.e)+"\">"+esc(LEFT(x.e))+"</span>":"")+(x.bn?" \u00b7 or Buy it now "+esc(money(x.bn))+" \u00b7 View on eBay":" \u00b7 Bid on eBay")+(CHK(x)?" \u00b7 "+esc(CHK(x)):""):(x.w?"Whatnot":x.v?"Vinted":"eBay")+" \u00b7 "+esc(money(x.p))+(x.lot?" for "+x.lot+" slabs":"")+" \u00b7 "+(x.v?"Fixed price":(x.n||x.o)?"Buy it now":"View listing")}</a>`).join("")}<p class="note">Matched by the cert number on the listing photos (${esc(i.c)}). ${i.eb.some(x=>x.lot)?" The price is for all the slabs in that listing together.":""} Check the photos and the seller before buying.${i.eb.some(x=>x.v)?" Vinted price includes the buyer fee.":""}</p></div>`:""}
       ${i.sl&&i.sl.length?`<div class="sold"><h4>Recorded sales</h4>${i.sl.map(s=>`<div class="srow"><b>${esc(money(s.p))}</b><span>${esc(sDate(s.d))}${s.t==="auction"?" \u00b7 auction":s.t==="best_offer"?" \u00b7 Best Offer listing":""}${s.n?" \u00b7 bundle of "+s.n:""}</span>${s.u?`<a class="slk" href="https://www.ebay.co.uk/itm/${esc(s.u)}" target="_blank" rel="noopener">View sold listing \u2197</a>`:""}</div>`).join("")}<p class="note">From eBay sold listings.${i.sl.some(s=>s.t==="best_offer")?" A Best Offer sale may have gone for less than the price shown.":""}${i.sl.some(s=>s.n)?" A bundle price covers every slab in the bundle.":""}</p></div>`:""}
@@ -1635,6 +1643,8 @@ dlg.addEventListener("click",e=>{
   const sp=e.target.closest(".shp");if(sp){shareSlab(sp,sp.dataset.s);return}
   const sd=e.target.closest(".fbtog button");
   if(sd){if(dlg._rz)dlg._rz();const i=cur>=0?view[cur]:BYC.get(+st.c);if(i){const im=$("#lbimg");im.src=sd.dataset.side==="b"?i.bk:i.im;im.alt=i.n+(sd.dataset.side==="b"?" (back of slab)":" in an ACE slab");sd.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===sd))}return}
+  const sf=e.target.closest("[data-subf]");
+  if(sf){const g=SUBG.get(+sf.dataset.subf);if(g){dlg.close();st.only=new Set(g.map(x=>x.c));st.onlyLbl="Likely same submission as cert "+sf.dataset.subf;apply();}return}
   const o=e.target.closest(".oth");
   if(o){const c=+o.dataset.c,k=view.findIndex(x=>x.c===c);openLB(k,k<0?BYC.get(c):undefined);return}
   const cb=e.target.closest("#lbcopy");
