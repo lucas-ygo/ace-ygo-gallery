@@ -1136,7 +1136,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=b5399aff43"></script>
+<script src="data.js?v=27784a1b70"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1897,7 +1897,7 @@ const SETUI={s:"new",q:"",c:"all",h:"all",lim:150};
 function setCat(p){return /^RD[_\/]/i.test(p)?"rush":/-J/i.test(p)?"jp":/-E[^-]*$/i.test(p)?"en":"other"}
 function setCover(e,p){const v=String(e[4]||"");
   if(v.startsWith("a:"))return `<img src="setart2/${encodeURIComponent(v.slice(2))}.webp" alt="" loading="lazy" onerror="this.remove()">`;
-  if(v)return `<img class="cd" src="cards/${encodeURIComponent(v)}.webp" alt="" loading="lazy" onerror="this.remove()">`;
+  if(v)return `<img class="cd" src="cards/${encodeURIComponent(v)}.webp" alt="" loading="lazy" referrerpolicy="no-referrer" data-id="${esc(v)}" onerror="if(!this.dataset.f&&/^\\d+$/.test(this.dataset.id)){this.dataset.f=1;this.src='https://images.ygoprodeck.com/images/cards_small/'+this.dataset.id+'.jpg'}else this.remove()">`;
   return esc(p.split("-")[0].slice(0,6))}
 function openSetIndex(sortBy,q,cat,typ,hf){
   const sd=$("#setd");if(!sd)return;
@@ -1907,7 +1907,7 @@ function openSetIndex(sortBy,q,cat,typ,hf){
   const all=Object.entries(SETN).map(([p,e])=>({p,e,n:e[1],tot:e[0],plus:e[2],d:e[3]||"",cat:setCat(p),got:(have.get(p)||new Set()).size}));
   const sli=window.__setall||null;      // upd443: every set in the card database, not only the ones we hold a slab from (sl/index.json: name, year, card count, date)
   if(!sli&&!window.__setallp){window.__setallp=1;fetch("sl/index.json").then(r=>r.ok?r.json():{}).then(m=>{window.__setall=m||{};const s2=$("#setd");if(s2&&s2.open&&s2.querySelector(".setgrid"))openSetIndex()}).catch(()=>{window.__setall={}})}
-  if(sli)for(const[p,v]of Object.entries(sli)){if(SETN[p]||!Array.isArray(v)||!(v[2]>0))continue;all.push({p,e:[v[2],v[0],0,v[3]||"",""],n:v[0],tot:v[2],plus:0,d:v[3]||String(v[1]||""),cat:setCat(p),got:0,nh:1})}
+  if(sli)for(const[p,v]of Object.entries(sli)){if(SETN[p]||!Array.isArray(v)||!(v[2]>0))continue;all.push({p,e:[v[2],v[0],0,v[3]||"",v[4]||""],n:v[0],tot:v[2],plus:0,d:v[3]||String(v[1]||""),cat:setCat(p),got:0,nh:1})}
   const pool=SETUI.h==="held"?all.filter(r=>!r.nh):SETUI.h==="no"?all.filter(r=>r.nh):all;
   const sNm=n=>n.replace(/^Yu-Gi-Oh! Card Game x /,""),dupN={};for(const r of all){const k=sNm(r.n).toLowerCase();dupN[k]=(dupN[k]||0)+1}
   const tName=r=>{const n=sNm(r.n);return dupN[n.toLowerCase()]>1?n+" ("+r.p+")":n};
@@ -2396,7 +2396,8 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
     sbd.innerHTML=`<div class="cmpbox"><h3>ACE</h3><button class="x" type="button" id="subx" aria-label="Close">&times;</button>
       <div class="acetabs" role="tablist" aria-label="ACE"><button type="button" role="tab" aria-selected="false" data-acetab="sl">Shortlist</button><button type="button" role="tab" aria-selected="true" data-acetab="subs">Submissions<b class="acen" hidden></b></button></div>
       <div id="acctpend" class="pend"></div></div>`;
-    if(!sbd.open)sbd.showModal();renderPend();if(window.__slNames)window.__slNames().then(()=>{if(sbd.open)renderPend()})}
+    if(!sbd.open)sbd.showModal();renderPend();if(window.__slNames)window.__slNames().then(()=>{if(sbd.open)renderPend()});loadMine()}
+  async function loadMine(){if(!uh)return;try{const u=($('script[src*="data.js"]')||{}).src||"";const r=await fetch(u.replace(/data\.js.*$/,"mine.json?t="+Date.now()),{cache:"no-store"});if(!r.ok)return;const j=await r.json();window.__mine=j[uh]||[];if(sbd.open)renderPend()}catch(e){}}   // upd444: the Submissions page needs the neighbouring certs too, not only My account
   /* look up a card to add to a submission (name or set code, with card art) */
   function pfInit(){const api=()=>window.__slApi,im=(pid,n)=>window.__slImgT?window.__slImgT(pid,n,""):"";
     const row=(attr,v,pid,t1,t2)=>`<button type="button" class="pfrow" ${attr}="${esc(v)}"><span class="pim">${im(pid,t1)}</span><span class="pit"><b>${esc(t1)}</b><small>${esc(t2)}</small></span></button>`;
