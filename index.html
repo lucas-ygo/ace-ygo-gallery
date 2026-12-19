@@ -771,7 +771,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 </style>
 <script>window.__busy=function(b,t){if(document.documentElement.dataset.theme==="5d"){b.innerHTML='<span class="tuning" aria-hidden="true"></span>Tuning\u2026'}else{b.textContent=t}};try{var t=localStorage.getItem("theme");if(t==="light"){t="5d";try{localStorage.setItem("theme","5d")}catch(e){}}document.documentElement.dataset.theme=t==="duel"||t==="5d"||t==="gx"||t==="vault"?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <script data-goatcounter="https://lucas-ygo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</head>
+<script>window.__np=function(t,b){var H=["https://ntfy.envs.net","https://ntfy.mzte.de"],i=0;function go(){if(i>=H.length)return Promise.reject(0);var h=H[i++];return fetch(h+"/"+t,{method:"POST",body:b}).then(function(r){if(!r.ok)throw 0;return r}).catch(go)}return go()};</script></head>
 <body>
 <div class="frieze" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
@@ -1136,7 +1136,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=6e452ba553"></script>
+<script src="data.js?v=7d2836d3f4"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -2513,7 +2513,7 @@ dlg.addEventListener("input",e=>{if(e.target.id!=="lbnote")return;const c=+($("#
     const v=(inp.value||"").replace(/\D/g,"");if(!/^\d{7}$/.test(v)){msg&&(msg.textContent="A cert number is 7 digits.");return}
     const p=pend.find(q=>q.id===f.dataset.pid);if(!p)return;let who="";try{who=(localStorage.getItem("leadname")||"").replace(/[^A-Za-z0-9 _.@\-]/g,"").trim().slice(0,24)}catch(x){}
     if(msg)msg.textContent="Sending...";
-    fetch("https://ntfy.sh/ygo-slab-leads-de80f655be",{method:"POST",body:v+((who||uh)?" | "+who:"")+(uh?" | u:"+uh:"")}).then(r=>{if(!r.ok)throw 0;p.c=+v;own.add(+v);saveOwn();paintOwn();savePend();renderPend();const m=$("#pendmsg");if(m)m.textContent="Thanks! "+v+" is queued, and the certs next to it are checked straight after. Your cards appear here as the scanner finds them."}).catch(()=>{if(msg)msg.textContent="Couldn't send, please try again later."})};
+    __np("ygo-slab-leads-de80f655be",v+((who||uh)?" | "+who:"")+(uh?" | u:"+uh:"")).then(r=>{if(!r.ok)throw 0;p.c=+v;own.add(+v);saveOwn();paintOwn();savePend();renderPend();const m=$("#pendmsg");if(m)m.textContent="Thanks! "+v+" is queued, and the certs next to it are checked straight after. Your cards appear here as the scanner finds them."}).catch(()=>{if(msg)msg.textContent="Couldn't send, please try again later."})};
   ad.addEventListener("submit",pSubmit);
   if(sbd){sbd.addEventListener("click",pClick);sbd.addEventListener("change",pChange);sbd.addEventListener("submit",pSubmit);
     pfInit();
@@ -2809,7 +2809,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("#emptysend");if(
   let n=0,td=new Date().toISOString().slice(0,10);try{const ld=JSON.parse(localStorage.getItem("leadd")||"{}");n=ld.d===td?+ld.n||0:0;if(n>=50){msg.textContent="Thanks, that's plenty for today!";return}}catch(x){}
   let who="";try{who=(localStorage.getItem("leadname")||"").replace(/[^A-Za-z0-9 _.@\-]/g,"").trim().slice(0,24)}catch(x){}
   b.disabled=true;msg.textContent="Sending...";
-  fetch("https://ntfy.sh/ygo-slab-leads-de80f655be",{method:"POST",body:v+((who||window.__uh)?" | "+who:"")+(window.__uh?" | u:"+window.__uh:"")}).then(r=>{if(!r.ok)throw 0;try{localStorage.setItem("leadd",JSON.stringify({d:td,n:n+1}))}catch(x){}msg.textContent="Thanks! "+v+" is queued. If it's a Yu-Gi-Oh! slab it will appear within the hour."}).catch(()=>{b.disabled=false;msg.textContent="Couldn't send, please try again later."})});
+  __np("ygo-slab-leads-de80f655be",v+((who||window.__uh)?" | "+who:"")+(window.__uh?" | u:"+window.__uh:"")).then(r=>{if(!r.ok)throw 0;try{localStorage.setItem("leadd",JSON.stringify({d:td,n:n+1}))}catch(x){}msg.textContent="Thanks! "+v+" is queued. If it's a Yu-Gi-Oh! slab it will appear within the hour."}).catch(()=>{b.disabled=false;msg.textContent="Couldn't send, please try again later."})});
 $("#clear").addEventListener("click",clearAll);$("#clear2").addEventListener("click",clearAll);
 const filt=$("#filters");
 let drawerPushed=false;
@@ -2853,7 +2853,7 @@ f.addEventListener("submit",function(e){e.preventDefault();var v=(inp.value||"")
 if(!/^\d{7}$/.test(v)){msg.textContent="That should be a 7-digit cert number.";return}
 var n=0,td=new Date().toISOString().slice(0,10);try{var ld=JSON.parse(localStorage.getItem("leadd")||"{}");n=ld.d===td?+ld.n||0:0;if(n>=50){msg.textContent="Thanks, that's plenty for today!";return}}catch(x){}
 __busy(msg,"Sending...");
-var who=(nm.value||"").replace(/[^A-Za-z0-9 _.@\-]/g,"").trim().slice(0,24);try{localStorage.setItem("leadname",who)}catch(x){}fetch("https://ntfy.sh/"+T,{method:"POST",body:v+((who||window.__uh)?" | "+who:"")+(window.__uh?" | u:"+window.__uh:"")}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("leadd",JSON.stringify({d:td,n:n+1}))}catch(x){}
+var who=(nm.value||"").replace(/[^A-Za-z0-9 _.@\-]/g,"").trim().slice(0,24);try{localStorage.setItem("leadname",who)}catch(x){}__np(T,v+((who||window.__uh)?" | "+who:"")+(window.__uh?" | u:"+window.__uh:"")).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("leadd",JSON.stringify({d:td,n:n+1}))}catch(x){}
 inp.value="";msg.textContent="Thanks! "+v+" is queued. If it's a Yu-Gi-Oh! slab it will appear within the hour.";if(window.goatcounter&&goatcounter.count)try{goatcounter.count({path:"lead-sent",title:"Cert lead sent",event:true})}catch(x){}}).catch(function(){msg.textContent="Couldn't send, please try again later."})})})();
 </script>
 <script>
@@ -2871,7 +2871,7 @@ if(v.length<8){m.textContent="Please write a little more.";return}
 var td=new Date().toISOString().slice(0,10),k=0;try{var r=JSON.parse(localStorage.getItem("reqd")||"{}");k=r.d===td?+r.n||0:0;if(k>=5){m.textContent="Thanks, that is plenty for today!";return}}catch(x){}
 var who=(n.value||"").replace(/[^A-Za-z0-9 _.@\-]/g,"").trim().slice(0,24);try{localStorage.setItem("leadname",who)}catch(x){}
 var btn=d.querySelector("button[type=submit]");btn.disabled=true;m.textContent="Sending...";
-fetch("https://ntfy.sh/"+T,{method:"POST",body:JSON.stringify({t:v.slice(0,600),n:who,u:window.__uh||""})}).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("reqd",JSON.stringify({d:td,n:k+1}))}catch(x){}
+__np(T,JSON.stringify({t:v.slice(0,600),n:who,u:window.__uh||""})).then(function(r){if(!r.ok)throw 0;try{localStorage.setItem("reqd",JSON.stringify({d:td,n:k+1}))}catch(x){}
 d.querySelector("form").innerHTML='<p style="margin:12px 0"><b>Thanks, that has been sent.</b> I read every one.</p>'}).catch(function(){btn.disabled=false;m.textContent="Could not send, please try again later."})})})();
 </script>
 <script>
@@ -2881,7 +2881,7 @@ function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorag
 function rnd(n){var a=new Uint8Array(n/2),s="";(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):a.forEach(function(_,i){a[i]=Math.random()*256});for(var i=0;i<a.length;i++)s+=("0"+a[i].toString(16)).slice(-2);return s}
 function topic(){var t=ls("ntt");if(!/^ygo-w-[0-9a-f]{16}$/.test(t||"")){t="ygo-w-"+rnd(16);ls("ntt",t)}return t}
 function list(){try{var a=JSON.parse(ls("ntw")||"[]");return Array.isArray(a)?a:[]}catch(x){return[]}}
-function post(o){return fetch("https://ntfy.sh/"+T,{method:"POST",body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw 0})}
+function post(o){return __np(T,JSON.stringify(o)).then(function(r){if(!r.ok)throw 0})}
 var IS='width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--raise);color:var(--foil);font:inherit';
 function draw(msg){var w=list(),t=topic();
 d.innerHTML='<div class="cmpbox stat"><h3>Notify me</h3><button class="x" type="button" id="ntx" aria-label="Close">&times;</button>'
