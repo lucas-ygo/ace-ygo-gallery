@@ -1136,7 +1136,7 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=b93f964b5e"></script>
+<script src="data.js?v=06398aa04d"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1944,9 +1944,13 @@ function cardPop(sd,j,c){
   o.innerHTML=`<div class="cp" role="dialog" aria-label="${esc(c[1])}">${small||big?`<img alt="" src="${esc(small||big)}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='cards/'+encodeURIComponent(this.dataset.id)+'.webp'}" data-id="${esc(id)}">`:""}<h4>${esc(c[1])}</h4><p class="st">${esc(c[0])}${c[2]&&!/no card number/i.test(c[2])?" · "+esc(c[2].replace(/,/g,", ")):""}</p><p>${esc(j.n)}${j.d?" · released "+esc(j.d):""}${jp?" · Japanese":""}</p><p><b>Not found yet.</b> We don&rsquo;t hold an ACE slab with this card number.</p><p style="font-size:11px">Picture is the normal card for reference; a slab may be a different finish.</p><button type="button" class="btn" data-cl="1">Close</button></div>`;
   const im=o.querySelector("img");
   if(im&&big&&big!==im.src){const p=new Image();p.referrerPolicy="no-referrer";p.onload=()=>{if(im.isConnected)im.src=big};p.src=big}
-  const done=()=>{o.remove();document.removeEventListener("keydown",kd,true)};
+  /* upd451: the phone back swipe closes this pop-up and stays on the set page (it used to close the whole Sets page and land on the gallery) */
+  let pushed=false;try{const s=history.state;if(s&&s.t){history.pushState({t:s.t,id:s.id,d:s.d,cp:1},"");pushed=true}}catch(e){}
+  const done=pop=>{o.remove();document.removeEventListener("keydown",kd,true);removeEventListener("popstate",onpop);
+    if(pushed&&pop!==true){pushed=false;try{history.back()}catch(e){}}pushed=false};
+  const onpop=()=>done(true);
   const kd=e=>{if(e.key==="Escape"){e.stopImmediatePropagation();e.preventDefault();done()}};
-  document.addEventListener("keydown",kd,true);
+  document.addEventListener("keydown",kd,true);if(pushed)addEventListener("popstate",onpop);
   o.addEventListener("click",e=>{e.stopPropagation();if(e.target===o||e.target.dataset.cl)done()});
   sd.appendChild(o)}
 async function openSet(p){
