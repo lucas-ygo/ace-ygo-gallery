@@ -1137,7 +1137,8 @@ document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest
 <dialog id="setd" aria-label="Set checklist"></dialog>
 <dialog id="slistd" aria-label="ACE shortlist"></dialog><dialog id="subd" aria-label="ACE submissions"></dialog>
 
-<script src="data.js?v=7378b901cd"></script>
+<script>/* upd460: photos loaded from ACE: if one fails, show a plain slab-shaped placeholder instead of a broken image */(function(){var P="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480"><rect width="360" height="480" rx="24" fill="#16213a" stroke="#c9a24a" stroke-width="4"/><text x="180" y="236" fill="#c9a24a" font-family="sans-serif" font-size="22" text-anchor="middle">Photo unavailable</text><text x="180" y="266" fill="#8a94ab" font-family="sans-serif" font-size="15" text-anchor="middle">Try again later</text></svg>');addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG"&&/^https:\/\/collectible-images\./.test(t.src)&&!t.dataset.hf){t.dataset.hf=1;t.src=P}},true)})()</script>
+<script src="data.js?v=d328e2039f"></script>
 <script src="sales.js"></script>
 <script src="listings.js"></script>
 <script src="slablog.js"></script>
@@ -1548,13 +1549,14 @@ const COLL={dark:{bg:["#0f2a52","#0b1d3a","#071225"],eye:"#d9ad5b",ttl:"#eaf0fb"
   duel:{bg:["#2a1a0c","#1f130a","#150d06"],eye:"#eab84e",ttl:"#f7ebcf",tf:"700 S Cinzel,Georgia,serif",sv:"#eab84e",sl:"#cdb184",host:"#a4742a",legal:"#8a7048",sh:"rgba(0,0,0,.6)",U:"'Hanken Grotesk',Arial,sans-serif"},
   gx:{bg:["#0E1526"],eye:"#F4B814",ttl:"#F5F1E8",tf:"400 S Anton,Impact,sans-serif",sv:"#7C9BFF",sl:"#A9B3C7",host:"#7d89a3",legal:"#5d6884",sh:"",U:"Barlow,Arial,sans-serif"},
   "5d":{bg:["#f6f8fb"],eye:"#1d5fc4",ttl:"#16213e",tf:"700 S 'Chakra Petch',sans-serif",sv:"#1d5fc4",sl:"#4a5873",host:"#4a5873",legal:"#7a869c",sh:"rgba(22,33,62,.28)",U:"'Hanken Grotesk',Arial,sans-serif"}};
+const cors=u=>/^https:\/\/collectible-images\./.test(u||"")?"https://wsrv.nl/?output=webp&url="+encodeURIComponent(u):u;
 const shareFonts=()=>Promise.all(['800 100px "Big Shoulders Display"','600 30px "Hanken Grotesk"',"700 100px Cinzel",'400 100px "Anton"','700 30px "Barlow"','700 100px "Chakra Petch"'].map(f=>document.fonts?document.fonts.load(f).catch(()=>0):0).concat(document.fonts?document.fonts.load("400 40px Hiero","\u{13080}").catch(()=>0):0));
 function gridCard(list,title,thm){
   const mine=[...list].sort((a,b)=>gnum(b)-gnum(a)||(b.p||0)-(a.p||0));
   if(!mine.length)return Promise.reject(new Error("none"));
   const show=mine.slice(0,12),val=mine.reduce((a,i)=>a+(i.p||0),0),gems=mine.filter(i=>String(i.g)==="10").length;
   const th0=COLL[thm]?thm:(thm==="navy"?"dark":document.documentElement.dataset.theme),th=COLL[th0]?th0:"dark",P=COLL[th],U=P.U,lab=show.length<=6;
-  return shareFonts().then(()=>Promise.all(show.map(i=>new Promise(r=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>r(im);im.onerror=()=>r(null);im.src=i.im})))).then(imgs=>new Promise((res,rej)=>{
+  return shareFonts().then(()=>Promise.all(show.map(i=>new Promise(r=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>r(im);im.onerror=()=>r(null);im.src=cors(i.im)})))).then(imgs=>new Promise((res,rej)=>{
     try{
       storyCv((x,W,H)=>{
       if(P.bg.length>1){const bg=x.createLinearGradient(0,0,0,H);P.bg.forEach((c,k)=>bg.addColorStop(k/(P.bg.length-1),c));x.fillStyle=bg}else x.fillStyle=P.bg[0];x.fillRect(0,0,W,H);
@@ -1631,7 +1633,7 @@ function shareCard(i,style){
       x.fillStyle="#52698f";x.font="500 22px "+U;try{x.letterSpacing="1px"}catch(e){}x.fillText("Unofficial fan project. Not run or endorsed by ACE Grading or Konami.",W/2,H-22);
       }).toBlob(b=>b?res(b):rej(new Error("blob")),"image/png")
     }catch(e){rej(e)}};
-    img.onerror=()=>rej(new Error("image"));img.src=i.im})) }
+    img.onerror=()=>rej(new Error("image"));img.src=cors(i.im)})) }
 function shareSlab(btn,style){
   const i=cur>=0?view[cur]:BYC.get(+st.c);if(!i)return;const old=btn.textContent;__busy(btn,"Making image...");btn.disabled=true;
   shareCard(i,style).then(b=>{const f=new File([b],"ace-slab-"+i.c+".png",{type:"image/png"});
